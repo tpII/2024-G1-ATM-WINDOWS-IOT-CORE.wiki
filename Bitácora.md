@@ -61,7 +61,7 @@ Se realizó esta prueba con diferentes versiones de NOOBS [5].
 
 Con cada versión se presenciaron los mismos errores presentes en las imágenes. Por lo que se determinó que **esta alternativa no es viable**.
 
-##Alternativa: Instalación mediante PINN
+## Alternativa: Instalación mediante PINN
 
 ### Descripción
 También se probó instalar mediante PINN [6] (similar a NOOBS pero más actualizada). El problema es que no trae el Windows IoT Core, solo tiene sistemas operativos exclusivos de Linux.
@@ -72,8 +72,13 @@ Esta opción de instalación **tampoco es viable**.
 # Bibliografía
 
 [1] Enlace a la versión de Windows 10 IoT Core 1607 (visitado el 09/10/2024): https://archive.org/details/windows-10-iot-core-version-1607
+
 [2] Enlace a la versión de Windows 10 IoT Core 1703 (visitado el 09/10/2024): https://archive.org/details/en_windows_10_iot_core_version_1703_update_march_2017_arm_x86_x64_dvd_10216670
+
 [3] Repositorio en GitHub de NOOBS (visitado el 09/10/2024): https://github.com/raspberrypi/noobs
+
 [4] Video de instalación de NOOBS (visitado el 09/10/2024): https://www.youtube.com/watch?v=7Zt52GG_kmE&list=WL&index=1&t=142s
-[5] Versiones de NOOBS desde el año 2013 hasta el 2022: https://downloads.raspberrypi.org/NOOBS/images/ 
-[6] Repositorio de PINN: https://github.com/procount/pinn-os/tree/master/mctest
+
+[5] Versiones de NOOBS desde el año 2013 hasta el 2022 (visitado el 09/10/2024): https://downloads.raspberrypi.org/NOOBS/images/ 
+
+[6] Repositorio de PINN (visitado el 09/10/2024): https://github.com/procount/pinn-os/tree/master/mctest
