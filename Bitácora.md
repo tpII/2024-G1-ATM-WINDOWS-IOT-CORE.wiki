@@ -16,7 +16,7 @@ Del 23 al 29 de septiembre
 Esta semana no se avanzó con el proyecto. Nos dedicamos a realizar trabajos y entregas de otras materias.
 
 # Semana 4:
-Del 30 al 6 de septiembre
+Del 30 de septiembre al 6 de octubre
 
 Ante la falta del IoT Dashboard como herramienta de instalación, se exploraron diferentes alternativas para instalar Windows IoT Core en la Raspberry.
 
