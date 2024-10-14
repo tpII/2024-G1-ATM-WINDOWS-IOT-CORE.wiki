@@ -90,12 +90,32 @@ Solo debemos aceptar las condiciones e instalar normalmente. Al finalizar la des
 
 ![imagen3](https://github.com/user-attachments/assets/b27f15de-94e4-426a-97b2-75ea77eb6d26)
 
+A continuación, conectamos nuestra tarjeta micro SD, previamente formateada en FAT32. Luego, abrimos el Windows PowerShell (x86), ejecutando como administrador y escribimos el comando “diskpart”:
 
+![imagen4](https://github.com/user-attachments/assets/a979856c-042d-44d8-abbf-2c6ff9400841)
+
+Ahora escribimos el comando “list disk” para visualizar los discos dentro de nuestro ordenador:
+
+![imagen5](https://github.com/user-attachments/assets/503713ca-0321-49a1-abf0-ff9ef8daee87)
+
+Luego de identificar el número de disco que fue asignado a nuestra tarjeta micro SD de 32 GB (en nuestro caso el “Disco 2”), salimos de la herramienta Diskpart con el comando ‘exit’ y sin cerrar el Windows Power Shell, escribimos el comando ‘dism.exe /Apply-Image /ImageFile:"[A]" /ApplyDrive:\\.\PhysicalDrive[B] /SkipPlatformCheck’ con los parámetros correspondientes. En ‘A’ se coloca la ubicación del archivo flash.ffu y en ‘B’ el número de disco (omitiendo los corchetes en ambos casos).
+
+En nuestro caso, el comando completo fue:
+“dism.exe /Apply-Image /ImageFile:"C:\flash.ffu" /ApplyDrive:\\.\PhysicalDrive2 /SkipPlatformCheck”
+
+Luego de varios errores debido a que no hallaba la ruta especificada, pudimos solucionarlo al colocar el archivo FFU directamente en la ruta “C:\flash.ffu” y ejecutar el comando nuevamente. Tras el proceso de “Applying Image” se abrieron diferentes discos al finalizar, lo cual creemos que se debió a un error menor de Windows, pero el mismo no afectó el flash de la imagen.
+
+![imagen6](https://github.com/user-attachments/assets/7d626b4d-1d39-46f8-8a51-774fdb2a0467)
+
+Dentro del almacenamiento de la microSD veremos lo siguiente:
+
+![imagen7](https://github.com/user-attachments/assets/ba1f4553-e96f-44b9-a3af-9084d550fd74)
+
+Con esto concluye la instalación del sistema operativo dentro de nuestra Raspberry.
 
 ### Resultado
 
-
-
+La instalación fue exitosa y permitió ejecutar Windows 10 IoT Core en la Raspberry Pi sin problemas. El sistema operativo se cargó correctamente desde la tarjeta microSD tras un tiempo de espera de aproximadamente 10 minutos, necesario para la configuración del dispositivo.
 
 
 # Bibliografía
