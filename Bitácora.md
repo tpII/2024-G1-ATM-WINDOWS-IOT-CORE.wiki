@@ -54,7 +54,7 @@ Los cuales representan paquetes de instalación para diferentes arquitecturas (A
 
 Posteriormente, se ejecutó el instalador y se procedió a dar siguiente en todas las opciones. Al finalizar, el instalador nos indicó la ubicación en donde se instaló la carpeta con los archivos. En nuestro caso: C:\Program Files (X86)\Windows kits.
 
-### Resultado:
+### Resultado
 Los archivos descargados eran del tipo formato *UUP* (Unified Update Platform), útiles solo para actualizar versiones existentes de Windows IoT Core. **Esta opción fue descartada.**
 
 ## Alternativa 2: Instalación mediante NOOBS
