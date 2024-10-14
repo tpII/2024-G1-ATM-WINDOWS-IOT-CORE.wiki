@@ -105,7 +105,6 @@ Elegimos la ubicación para guardar los componentes que se instalarán y damos e
 
 ![imagen5](https://github.com/user-attachments/assets/a992bae8-d2f6-4e2d-8fc6-0df9993cff51)
 
-
 Elegimos si queremos o no compartir datos con programas de Microsoft, luego le damos en siguiente nuevamente y aceptamos el contrato de licencia.
 
 A continuación debemos dejar marcadas las opciones por defecto, además de marcar las opciones de “Herramientas de implementación” y “Diseñador de imágenes y configuraciones (ICD)”. Finalmente le damos a instalar.
@@ -136,7 +135,6 @@ Aparecía un nombre por defecto pero decidimos cambiarlo por G1TDP2. Esto sólo 
 
 ![imagen10](https://github.com/user-attachments/assets/d6764ef7-3ffc-41a8-93b7-7823b9923c18)
 
-
 Volviendo a la ruta “D:\DescargasChrome\iot-adk-addonkit-3.2”, ejecutamos como administrador el archivo “IoTCoreShell.cmd”.
 
 Aparecerá lo siguiente:
@@ -164,7 +162,6 @@ A pesar de estos errores, procedimos con los pasos siguientes, creando el produc
 
 ![imagen16](https://github.com/user-attachments/assets/9825bf54-d5bc-47a1-9715-f5ae357f96fe)
 
-
 Esto nos creó la carpeta “ProductA” dentro de la carpeta “D:\DescargasChrome\iot-adk-addonkit-3.2\Source-arm\Products\ProductA”
 
 Finalmente, tras ejecutar el comando “buildimage ProductA test” para crear la imagen de prueba se produjo el último error:
@@ -189,6 +186,7 @@ Creating Image...
 "CreateImage ProductA test" failed with error 1”
 
 ### Resultado
+A pesar de haber seguido los pasos indicados por la guía, el proceso de construcción de la imagen FFU para Windows 10 IoT Core presentó múltiples errores. A pesar de estos inconvenientes, algunos de los paquetes y configuraciones fueron generados correctamente, pero el paso final para la creación de la imagen resultó en un fallo.
 
 ## Alternativa 5: Instalación exitosa de Windows 10 IoT Core Mediante FFU Preconstruida
  
