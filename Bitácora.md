@@ -70,7 +70,7 @@ También se probó instalar mediante PINN [6] (similar a NOOBS pero más actuali
 Esta opción de instalación **tampoco es viable**.
 
 # Semana 5:
-Del 7 de octubre al 13 de octubre
+Del 7 al 13 de octubre
 
 ## Alternativa 4: Instalación exitosa de Windows 10 IoT Core Mediante FFU Preconstruida
  
