@@ -18,11 +18,31 @@ Esta semana no se avanzó con el proyecto. Nos dedicamos a realizar trabajos y e
 # Semana 4:
 Del 30 de septiembre al 6 de octubre
 
+Iniciando el proceso de instalación del Windows IoT Core en la Raspberry nos encontramos con que la herramienta IoT Dashboard necesaria ha sido descontinuada por Microsoft y ya no está disponible para su descarga [1].
+
+![image](https://github.com/user-attachments/assets/3fda38d6-c615-42cb-bb91-d4c7131f6d89)
+
+Aun así, ingresamos en diferentes páginas web en búsqueda de otro link de descarga para el mismo. Algunos de ellas fueron las siguientes:
+
+https://www.majorgeeks.com/files/details/windows_10_iot_core_dashboard.html
+
+https://learn.microsoft.com/en-sg/answers/questions/2070012/where-can-i-download-latest-windows-10-iot-core-pa
+
+https://github.com/MicrosoftDocs/windows-iotcore-docs/blob/main/windows-iotcore/connect-your-device/IoTDashboard.md
+
+https://windows-iot-core-dashboard.updatestar.com/es#google_vignette
+
+https://windows-iot-core-dashboard.software.informer.com/versions/#google_vignette
+
+https://www.softpedia.com/get/Programming/Other-Programming-Files/Windows-10-IoT-Core-Dashboard.shtml
+
+Sin embargo, todas ellas hacían referencia al link de la página oficial que está caído o descargaban otra clase de archivos que no estaban relacionados a nuestra búsqueda.
+
 Ante la falta del IoT Dashboard como herramienta de instalación, se exploraron diferentes alternativas para instalar Windows IoT Core en la Raspberry.
 
 ## Alternativa 1: Utilizar archivos disponibles en Archive.org
 ### Descripción
-El objetivo era conseguir la versión 17763, que constituye la última versión estable de Windows Iot Core. Al no disponer de ella, se optó por utilizar las versiones más antiguas, 1607 y 1703, halladas en Archive.org [1][2].
+El objetivo era conseguir la versión 17763, que constituye la última versión estable de Windows Iot Core. Al no disponer de ella, se optó por utilizar las versiones más antiguas, 1607 y 1703, halladas en Archive.org [2][3].
 
 Tras descargar y extraer la ISO correspondiente a Windows 10 IoT Core versión 1703, se identificaron los siguientes archivos:
 
@@ -41,7 +61,7 @@ Los archivos descargados eran del tipo formato *UUP* (Unified Update Platform), 
 ### Descripción
 **NOOBS** (New Out Of the Box Software) es un instalador para dispositivos Raspberry Pi que facilita la instalación de diferentes sistemas operativos, incluido Windows 10 IoT Core, Raspbian y LibreELEC, entre otros.
 
-Se procedió a realizar la instalación en base al video de referencia encontrado en Youtube. [4] La diferencia es que en el video se muestra la descarga de NOOBS a partir de la [página oficial de Raspberry Pi](https://www.raspberrypi.org/). Al observar que esta opción ya no se encontraba disponible, se procedió a descargar la herramienta mediante un repositorio en GitHub [3], el cual proporciona diferentes versiones de esta herramienta. Primero se intentó con la más actualizada que fue la 3.8.
+Se procedió a realizar la instalación en base al video de referencia encontrado en Youtube. [4] La diferencia es que en el video se muestra la descarga de NOOBS a partir de la [página oficial de Raspberry Pi](https://www.raspberrypi.org/). Al observar que esta opción ya no se encontraba disponible, se procedió a descargar la herramienta mediante un repositorio en GitHub [5], el cual proporciona diferentes versiones de esta herramienta. Primero se intentó con la más actualizada que fue la 3.8.
 
 Se formateó la tarjeta con SDcard descargada de https://www.sdcard.org/, seleccionando el sistema operativo compatible para realizar la descarga y utilizando las opciones por defecto.
 
@@ -55,14 +75,14 @@ Al momento de instalar los componentes en la Raspberry, se presentaron errores e
 
 Cabe destacar, que al principio no visualizaremos todas las opciones disponibles de instalación. Para lograr esto debemos conectar nuestra Raspberry Pi a Internet, mediante el cable de Ethernet o WiFi. En este caso se optó por la segunda opción ya que el dispositivo cuenta con WiFi. Una vez conectado debemos esperar que cargue e inicialicen todas las opciones correctamente.
 
-Se realizó esta prueba con diferentes versiones de NOOBS [5].
+Se realizó esta prueba con diferentes versiones de NOOBS [6].
 
 ### Resultado
 Con cada versión se presenciaron los mismos errores presentes en las imágenes. Por lo que se determinó que **esta alternativa no es viable**.
 
 ## Alternativa 3: Instalación mediante PINN
 ### Descripción
-También se probó instalar mediante PINN [6] (similar a NOOBS pero más actualizada). El problema es que no trae el Windows IoT Core, solo tiene sistemas operativos exclusivos de Linux.
+También se probó instalar mediante PINN [7] (similar a NOOBS pero más actualizada). El problema es que no trae el Windows IoT Core, solo tiene sistemas operativos exclusivos de Linux.
 
 ### Resultado
 Esta opción de instalación **tampoco es viable**.
@@ -73,12 +93,12 @@ Del 7 al 13 de octubre
 ## Alternativa 4: Construir FFU de Windows 10 IoT Core usando Windows ADK
 ### Descripción
 
-Utilizando los paquetes de IoT Core para la versión 1703, seguimos la guía de manufacturación para Windows IoT Core detallada para la versión 1803 [9], pues no hallamos la documentación correspondiente a la 1703 o anteriores.
+Utilizando los paquetes de IoT Core para la versión 1703, seguimos la guía de manufacturación para Windows IoT Core detallada para la versión 1803 [8], pues no hallamos la documentación correspondiente a la 1703 o anteriores.
 
 ### Instalación de herramientas necesarias
-Para comenzar, instalamos las herramientas necesarias indicadas por la guía [10], específicamente los paquetes de Windows IoT Core, [Windows Assessment and Deployment Kit (Windows ADK)](https://www.google.com/url?q=https://go.microsoft.com/fwlink/?linkid%3D2026036&sa=D&source=editors&ust=1728881930425857&usg=AOvVaw2_wVWpFkmgDZME2DdKlngt), los complementos de ADK de IoT Core (IoT Core ADK Add-Ons) y el BSP para la Raspberry 3.
+Para comenzar, instalamos las herramientas necesarias indicadas por la guía [9], específicamente los paquetes de Windows IoT Core, [Windows Assessment and Deployment Kit (Windows ADK)](https://www.google.com/url?q=https://go.microsoft.com/fwlink/?linkid%3D2026036&sa=D&source=editors&ust=1728881930425857&usg=AOvVaw2_wVWpFkmgDZME2DdKlngt), los complementos de ADK de IoT Core (IoT Core ADK Add-Ons) y el BSP para la Raspberry 3.
 
-Procedimos a descargar los paquetes de Windows 10 Iot Core para la versión 1703 [12]
+Procedimos a descargar los paquetes de Windows 10 Iot Core para la versión 1703 [10]
 
 Una vez completada la descarga vemos una imagen ISO:
 
@@ -233,17 +253,33 @@ Con esto concluye la instalación del sistema operativo dentro de nuestra Raspbe
 
 La instalación fue exitosa y permitió ejecutar Windows 10 IoT Core en la Raspberry Pi sin problemas. El sistema operativo se cargó correctamente desde la tarjeta microSD tras un tiempo de espera de aproximadamente 10 minutos, necesario para la configuración del dispositivo.
 
-
 # Bibliografía
+[1] Documentación del Panel de Windows 10 IoT Core: https://learn.microsoft.com/es-es/previous-versions/windows/iot-core/connect-your-device/iotdashboard
 
-[1] Enlace a la versión de Windows 10 IoT Core 1607 (visitado el 09/10/2024): https://archive.org/details/windows-10-iot-core-version-1607
+[2] Enlace a la versión de Windows 10 IoT Core 1607 (visitado el 09/10/2024): https://archive.org/details/windows-10-iot-core-version-1607
 
-[2] Enlace a la versión de Windows 10 IoT Core 1703 (visitado el 09/10/2024): https://archive.org/details/en_windows_10_iot_core_version_1703_update_march_2017_arm_x86_x64_dvd_10216670
-
-[3] Repositorio en GitHub de NOOBS (visitado el 09/10/2024): https://github.com/raspberrypi/noobs
+[3] Enlace a la versión de Windows 10 IoT Core 1703 (visitado el 09/10/2024): https://archive.org/details/en_windows_10_iot_core_version_1703_update_march_2017_arm_x86_x64_dvd_10216670
 
 [4] Video de instalación de NOOBS (visitado el 09/10/2024): https://www.youtube.com/watch?v=7Zt52GG_kmE&list=WL&index=1&t=142s
 
-[5] Versiones de NOOBS desde el año 2013 hasta el 2022 (visitado el 09/10/2024): https://downloads.raspberrypi.org/NOOBS/images/ 
+[5] Repositorio en GitHub de NOOBS (visitado el 09/10/2024): https://github.com/raspberrypi/noobs
 
-[6] Repositorio de PINN (visitado el 09/10/2024): https://github.com/procount/pinn-os/tree/master/mctest
+[6] Versiones de NOOBS desde el año 2013 hasta el 2022: https://downloads.raspberrypi.org/NOOBS/images/
+
+[7] Repositorio de PINN: https://github.com/procount/pinn-os/tree/master/mctest
+
+[7] Video de instalación de Windows IoT Core en Raspberry Pi 2 usando imagen ya construida: https://www.youtube.com/watch?v=jIoaWfG71EM&t=784s
+
+[8] Guía de manufacturación de IoT Core para v5.x: https://github.com/ms-iot/iot-adk-addonkit/blob/17134/Docs/iot-core-manufacturing-guide.md
+
+[10] Get the tools needed to customize Windows IoT Core: https://github.com/ms-iot/iot-adk-addonkit/blob/17134/Docs/set-up-your-pc-to-customize-iot-core.md
+
+[11] Versiones de Windows ADK: https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install#other-adk-downloads
+
+[12] Paquetes oficiales de Windows 10 IoT Core para la versión 1703 build 15063: https://www.microsoft.com/en-us/download/details.aspx?id=55031
+
+[13] Complementos de ADK para Windows 10: https://github.com/ms-iot/iot-adk-addonkit/releases/tag/v2.0
+
+[14] Descarga de BSP para Raspberry Pi: https://github.com/ms-iot/iot-adk-addonkit/releases/download/v4.4/rpibsp-wm.zip
+
+[15] Laboratorio 1: Crear una imagen básica: https://github.com/ms-iot/iot-adk-addonkit/blob/17134/Docs/create-a-basic-image.md
