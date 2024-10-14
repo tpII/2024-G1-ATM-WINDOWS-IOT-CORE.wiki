@@ -76,9 +76,20 @@ Del 7 de octubre al 13 de octubre
  
 ### Descripción
 Basándonos en el video [7], se investigó que el archivo ‘Windows_IoT_Core_RPI2_BUILD.zip’ descargado de [8], contiene una imagen ISO con un instalador que nos provee con una imagen FFU ‘flash.ffu’ ya preconstruida.
+
 Al finalizar la descarga veremos el siguiente archivo:
 
 ![imagen1](https://github.com/user-attachments/assets/071d40df-c48b-4050-95f9-ecd306b1c178)
+
+Luego extraemos en una carpeta el contenido y obtendremos el siguiente instalador:
+
+![imagen2](https://github.com/user-attachments/assets/831b26b6-39ed-4c98-a3bf-2463433d7466)
+
+Solo debemos aceptar las condiciones e instalar normalmente. Al finalizar la descarga buscaremos el archivo “flash.FFU”. La ubicación del mismo estará indicada por el mismo instalador antes de finalizar la instalación. Por lo general se encuentra en:
+‘C:\Archivos de programa (x86)\Microsoft IoT\FFU\RaspberryPi2’
+
+![imagen3](https://github.com/user-attachments/assets/b27f15de-94e4-426a-97b2-75ea77eb6d26)
+
 
 
 ### Resultado
