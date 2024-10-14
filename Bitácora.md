@@ -10,12 +10,12 @@ Del 16 al 22 de septiembre
 
 * 19/09: Entrega de los materiales por parte de la cátedra.
 
-# Semana 3:
+# Semana 3
 Del 23 al 29 de septiembre
 
 Esta semana no se avanzó con el proyecto. Nos dedicamos a realizar trabajos y entregas de otras materias.
 
-# Semana 4:
+# Semana 4
 Del 30 de septiembre al 6 de octubre
 
 Iniciando el proceso de instalación del Windows IoT Core en la Raspberry nos encontramos con que la herramienta IoT Dashboard necesaria ha sido descontinuada por Microsoft y ya no está disponible para su descarga [1].
@@ -87,7 +87,7 @@ También se probó instalar mediante PINN [7] (similar a NOOBS pero más actuali
 ### Resultado
 Esta opción de instalación **tampoco es viable**.
 
-# Semana 5:
+# Semana 5
 Del 7 al 13 de octubre
 
 ## Alternativa 4: Construir FFU de Windows 10 IoT Core usando Windows ADK
