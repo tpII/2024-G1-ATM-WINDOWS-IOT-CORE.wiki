@@ -75,6 +75,11 @@ Del 7 de octubre al 13 de octubre
 ## Alternativa 4: Instalación exitosa de Windows 10 IoT Core Mediante FFU Preconstruida
  
 ### Descripción
+Basándonos en el video [7], se investigó que el archivo ‘Windows_IoT_Core_RPI2_BUILD.zip’ descargado de [8], contiene una imagen ISO con un instalador que nos provee con una imagen FFU ‘flash.ffu’ ya preconstruida.
+Al finalizar la descarga veremos el siguiente archivo:
+
+![imagen1](https://github.com/user-attachments/assets/071d40df-c48b-4050-95f9-ecd306b1c178)
+
 
 ### Resultado
 
