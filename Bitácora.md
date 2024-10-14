@@ -131,9 +131,9 @@ A continuación debemos dejar marcadas las opciones por defecto, además de marc
 
 ![imagen6](https://github.com/user-attachments/assets/f71ff280-780b-4047-8b76-525f2d9311da)
 
-Para instalar los complementos de IoT Core v3.2, clonamos/descargamos el repositorio de la herramienta [13].
+Para instalar los complementos de IoT Core v3.2, clonamos/descargamos el repositorio de la herramienta [12].
 
-Para finalizar con la instalación de las herramientas, descargamos el BSP para la Raspberry Pi 3 desde el enlace proporcionado por la guía [10]. Este proporciona un archivo zip que debemos descomprimir tras la descarga. (enlace disponible en [14])
+Para finalizar con la instalación de las herramientas, descargamos el BSP para la Raspberry Pi 3 desde el enlace proporcionado por la guía [9]. Este proporciona un archivo zip que debemos descomprimir tras la descarga. (enlace disponible en [13])
 
 ![imagen7](https://github.com/user-attachments/assets/89223dcf-3380-414b-928c-f451c2ba411d)
 
@@ -142,7 +142,7 @@ Debemos destacar que no necesitaremos el panel de control de Windows 10 IoT Core
 Una vez realizados todos los pasos anteriores pasamos a la siguiente fase.
 
 ### Crear una imagen básica
-Seguimos los pasos detallados en el laboratorio 1 de la misma guía [15].
+Seguimos los pasos detallados en el laboratorio 1 de la misma guía [14].
 Nos dirigimos a la carpeta en la que descargamos y extrajimos los complementos del ADK, en nuestro caso ubicados en: 
 D:\DescargasChrome\iot-adk-addonkit-3.2.
 Una vez dentro, nos dirigimos a la carpeta “Tools” y editamos el archivo ‘setOEM.cmd’ usando un editor de texto.
@@ -211,7 +211,7 @@ A pesar de haber seguido los pasos indicados por la guía, el proceso de constru
 ## Alternativa 5: Instalación exitosa de Windows 10 IoT Core Mediante FFU Preconstruida
  
 ### Descripción
-Basándonos en el video [7], se investigó que el archivo ‘Windows_IoT_Core_RPI2_BUILD.zip’ descargado de [8], contiene una imagen ISO con un instalador que nos provee con una imagen FFU ‘flash.ffu’ ya preconstruida.
+Basándonos en el video [15], se investigó que el archivo ‘Windows_IoT_Core_RPI2_BUILD.zip’ descargado de [16], contiene una imagen ISO con un instalador que nos provee con una imagen FFU ‘flash.ffu’ ya preconstruida.
 
 Al finalizar la descarga veremos el siguiente archivo:
 
@@ -268,18 +268,20 @@ La instalación fue exitosa y permitió ejecutar Windows 10 IoT Core en la Raspb
 
 [7] Repositorio de PINN: https://github.com/procount/pinn-os/tree/master/mctest
 
-[7] Video de instalación de Windows IoT Core en Raspberry Pi 2 usando imagen ya construida: https://www.youtube.com/watch?v=jIoaWfG71EM&t=784s
-
 [8] Guía de manufacturación de IoT Core para v5.x: https://github.com/ms-iot/iot-adk-addonkit/blob/17134/Docs/iot-core-manufacturing-guide.md
 
-[10] Get the tools needed to customize Windows IoT Core: https://github.com/ms-iot/iot-adk-addonkit/blob/17134/Docs/set-up-your-pc-to-customize-iot-core.md
+[9] Get the tools needed to customize Windows IoT Core: https://github.com/ms-iot/iot-adk-addonkit/blob/17134/Docs/set-up-your-pc-to-customize-iot-core.md
+
+[10] Paquetes oficiales de Windows 10 IoT Core para la versión 1703 build 15063: https://www.microsoft.com/en-us/download/details.aspx?id=55031
 
 [11] Versiones de Windows ADK: https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install#other-adk-downloads
 
-[12] Paquetes oficiales de Windows 10 IoT Core para la versión 1703 build 15063: https://www.microsoft.com/en-us/download/details.aspx?id=55031
+[12] Complementos de ADK para Windows 10: https://github.com/ms-iot/iot-adk-addonkit/releases/tag/v2.0
 
-[13] Complementos de ADK para Windows 10: https://github.com/ms-iot/iot-adk-addonkit/releases/tag/v2.0
+[13] Descarga de BSP para Raspberry Pi: https://github.com/ms-iot/iot-adk-addonkit/releases/download/v4.4/rpibsp-wm.zip
 
-[14] Descarga de BSP para Raspberry Pi: https://github.com/ms-iot/iot-adk-addonkit/releases/download/v4.4/rpibsp-wm.zip
+[14] Laboratorio 1: Crear una imagen básica: https://github.com/ms-iot/iot-adk-addonkit/blob/17134/Docs/create-a-basic-image.md
 
-[15] Laboratorio 1: Crear una imagen básica: https://github.com/ms-iot/iot-adk-addonkit/blob/17134/Docs/create-a-basic-image.md
+[15] Video de instalación de Windows IoT Core en Raspberry Pi 2 usando imagen ya construida: https://www.youtube.com/watch?v=jIoaWfG71EM&t=784s
+
+[16] Descarga de la imagen ISO con el instalador de la imagen FFU de IoT Core: https://www.microsoft.com/en-us/download/details.aspx?id=53360
