@@ -61,13 +61,21 @@ Se realizó esta prueba con diferentes versiones de NOOBS [5].
 
 Con cada versión se presenciaron los mismos errores presentes en las imágenes. Por lo que se determinó que **esta alternativa no es viable**.
 
-## Alternativa: Instalación mediante PINN
+## Alternativa 3: Instalación mediante PINN
 
 ### Descripción
 También se probó instalar mediante PINN [6] (similar a NOOBS pero más actualizada). El problema es que no trae el Windows IoT Core, solo tiene sistemas operativos exclusivos de Linux.
 
 ### Resultado
 Esta opción de instalación **tampoco es viable**.
+
+# Semana 5:
+Del 7 de octubre al 13 de octubre
+
+## Alternativa 4: Utilizar archivos disponibles en Archive.org
+### Descripción
+
+
 
 # Bibliografía
 
