@@ -22,7 +22,6 @@ Ante la falta del IoT Dashboard como herramienta de instalación, se exploraron 
 
 ## Alternativa 1: Utilizar archivos disponibles en Archive.org
 ### Descripción
-
 El objetivo era conseguir la versión 17763, que constituye la última versión estable de Windows Iot Core. Al no disponer de ella, se optó por utilizar las versiones más antiguas, 1607 y 1703, halladas en Archive.org [1][2].
 
 Tras descargar y extraer la ISO correspondiente a Windows 10 IoT Core versión 1703, se identificaron los siguientes archivos:
@@ -34,6 +33,7 @@ Tras descargar y extraer la ISO correspondiente a Windows 10 IoT Core versión 1
 Los cuales representan paquetes de instalación para diferentes arquitecturas (ARM, X64, y X86) de Windows 10 IoT Core. Dado que la Raspberry Pi 3 utiliza una arquitectura ARM, el archivo de interés es *Windows_10_IoT_Core_ARM_Packages.msi*
 
 Posteriormente, se ejecutó el instalador y se procedió a dar siguiente en todas las opciones. Al finalizar, el instalador nos indicó la ubicación en donde se instaló la carpeta con los archivos. En nuestro caso: C:\Program Files (X86)\Windows kits.
+
 ### Resultado:
 Los archivos descargados eran del tipo formato *UUP* (Unified Update Platform), útiles solo para actualizar versiones existentes de Windows IoT Core. **Esta opción fue descartada.**
 
@@ -58,11 +58,9 @@ Cabe destacar, que al principio no visualizaremos todas las opciones disponibles
 Se realizó esta prueba con diferentes versiones de NOOBS [5].
 
 ### Resultado
-
 Con cada versión se presenciaron los mismos errores presentes en las imágenes. Por lo que se determinó que **esta alternativa no es viable**.
 
 ## Alternativa 3: Instalación mediante PINN
-
 ### Descripción
 También se probó instalar mediante PINN [6] (similar a NOOBS pero más actualizada). El problema es que no trae el Windows IoT Core, solo tiene sistemas operativos exclusivos de Linux.
 
@@ -72,7 +70,126 @@ Esta opción de instalación **tampoco es viable**.
 # Semana 5:
 Del 7 al 13 de octubre
 
-## Alternativa 4: Instalación exitosa de Windows 10 IoT Core Mediante FFU Preconstruida
+## Alternativa 4: Construir FFU de Windows 10 IoT Core usando Windows ADK
+### Descripción
+
+Utilizando los paquetes de IoT Core para la versión 1703, seguimos la guía de manufacturación para Windows IoT Core detallada para la versión 1803 [9], pues no hallamos la documentación correspondiente a la 1703 o anteriores.
+
+### Instalación de herramientas necesarias
+Para comenzar, instalamos las herramientas necesarias indicadas por la guía [10], específicamente los paquetes de Windows IoT Core, [Windows Assessment and Deployment Kit (Windows ADK)](https://www.google.com/url?q=https://go.microsoft.com/fwlink/?linkid%3D2026036&sa=D&source=editors&ust=1728881930425857&usg=AOvVaw2_wVWpFkmgDZME2DdKlngt), los complementos de ADK de IoT Core (IoT Core ADK Add-Ons) y el BSP para la Raspberry 3.
+
+Procedimos a descargar los paquetes de Windows 10 Iot Core para la versión 1703 [12]
+
+Una vez completada la descarga vemos una imagen ISO:
+
+![imagen1](https://github.com/user-attachments/assets/d4e5bbe4-5c14-4695-9ae8-4a8b1f8383e5)
+
+Extraemos el contenido en una carpeta y visualizamos lo siguiente:
+
+![imagen2](https://github.com/user-attachments/assets/378fe9a9-ab20-4507-85b9-2298f5f23ae7)
+
+Nos interesa descargar los paquetes de Windows_10_IoT_Core_ARM_Packages.msi.
+
+Ejecutamos el instalador, aceptamos las condiciones y clickeamos en instalar.
+
+Veremos la ubicación de los paquetes instalados y damos en finalizar:
+
+![imagen3](https://github.com/user-attachments/assets/cdbc491f-ea11-49d1-9a94-81763fcbe8e7)
+
+Es importante que la versión del ADK se corresponda con la versión de los paquetes de IoT Core, por lo que en nuestro caso elegimos instalar la versión 1703, junto con sus respectivos complementos también provistos en el sitio de descarga del ADK [11].
+
+![imagen4](https://github.com/user-attachments/assets/6bb382a3-e29b-4234-8c50-1ff0ce848442)
+
+Abrimos el archivo “adksetup.exe” para comenzar con la instalación.
+Elegimos la ubicación para guardar los componentes que se instalarán y damos en siguiente.
+
+![imagen5](https://github.com/user-attachments/assets/a992bae8-d2f6-4e2d-8fc6-0df9993cff51)
+
+
+Elegimos si queremos o no compartir datos con programas de Microsoft, luego le damos en siguiente nuevamente y aceptamos el contrato de licencia.
+
+A continuación debemos dejar marcadas las opciones por defecto, además de marcar las opciones de “Herramientas de implementación” y “Diseñador de imágenes y configuraciones (ICD)”. Finalmente le damos a instalar.
+
+![imagen6](https://github.com/user-attachments/assets/f71ff280-780b-4047-8b76-525f2d9311da)
+
+Para instalar los complementos de IoT Core v3.2, clonamos/descargamos el repositorio de la herramienta [13].
+
+Para finalizar con la instalación de las herramientas, descargamos el BSP para la Raspberry Pi 3 desde el enlace proporcionado por la guía [10]. Este proporciona un archivo zip que debemos descomprimir tras la descarga. (enlace disponible en [14])
+
+![imagen7](https://github.com/user-attachments/assets/89223dcf-3380-414b-928c-f451c2ba411d)
+
+Debemos destacar que no necesitaremos el panel de control de Windows 10 IoT Core, ya que está descontinuado y no está disponible para su descarga. Ya que el propósito de nuestra implementación es con fines académicos, no será necesario obtener el certificado de la firma de código, a menos que pensemos distribuir nuestra creación de la imagen ISO o modificar controladores propios de Windows.
+
+Una vez realizados todos los pasos anteriores pasamos a la siguiente fase.
+
+### Crear una imagen básica
+Seguimos los pasos detallados en el laboratorio 1 de la misma guía [15].
+Nos dirigimos a la carpeta en la que descargamos y extrajimos los complementos del ADK, en nuestro caso ubicados en: 
+D:\DescargasChrome\iot-adk-addonkit-3.2.
+Una vez dentro, nos dirigimos a la carpeta “Tools” y editamos el archivo ‘setOEM.cmd’ usando un editor de texto.
+
+![imagen8](https://github.com/user-attachments/assets/0f92cdb5-6644-4b24-9584-0ee847ca49ce)
+
+![imagen9](https://github.com/user-attachments/assets/be4eaa4d-7612-447b-ae06-d10e98e2fafe)
+
+Aparecía un nombre por defecto pero decidimos cambiarlo por G1TDP2. Esto sólo requiere hacerse una vez.
+
+![imagen10](https://github.com/user-attachments/assets/d6764ef7-3ffc-41a8-93b7-7823b9923c18)
+
+
+Volviendo a la ruta “D:\DescargasChrome\iot-adk-addonkit-3.2”, ejecutamos como administrador el archivo “IoTCoreShell.cmd”.
+
+Aparecerá lo siguiente:
+
+![imagen11](https://github.com/user-attachments/assets/2602c7e4-a433-4d72-b4d2-9b062ee03497)
+
+Le damos click en más información y luego en “Ejecutar de todas formas”.
+Veremos lo siguiente a partir del cmd:
+
+![imagen12](https://github.com/user-attachments/assets/c024384f-5e95-42fd-aad1-68da145dc3a6)
+
+Deberíamos visualizar el nombre que le hemos asignado anteriormente. Luego escribimos “1” para elegir la arquitectura ARM que es la que utiliza la Raspberry.
+
+![imagen13](https://github.com/user-attachments/assets/9fb39665-9250-4ff0-877b-9bca9c7244cc)
+
+Desde el cmd abierto a partir del archivo “IoTCoreShell.cmd” nos dirigimos a la carpeta en la que hemos descomprimido los archivos del BSP para Raspberry. En nuestro caso “D:\DescargasChrome\rpibsp-wm”. Una vez allí, ejecutamos el archivo build.cmd, donde se presentó el siguiente error.
+
+![imagen14](https://github.com/user-attachments/assets/9751940a-b97d-48e7-8ba9-0b3ba43a6bea)
+
+A pesar del error previo, continuamos con los pasos de la guía y ejecutamos el comando “buildpkg All” pero nuevamente nos encontramos con otro error.
+
+![imagen15](https://github.com/user-attachments/assets/e6867029-9020-4652-8648-65e3bee12c48)
+
+A pesar de estos errores, procedimos con los pasos siguientes, creando el producto de prueba con el siguiente comando “newproduct ProductA rpi2”:
+
+![imagen16](https://github.com/user-attachments/assets/9825bf54-d5bc-47a1-9715-f5ae357f96fe)
+
+
+Esto nos creó la carpeta “ProductA” dentro de la carpeta “D:\DescargasChrome\iot-adk-addonkit-3.2\Source-arm\Products\ProductA”
+
+Finalmente, tras ejecutar el comando “buildimage ProductA test” para crear la imagen de prueba se produjo el último error:
+
+![imagen17](https://github.com/user-attachments/assets/859e8911-c9a7-4dfc-85a2-55d6dc3e1598)
+
+Detalles del error dentro del archivo “D:\DescargasChrome\iot-adk-addonkit-3.2\Build\arm\ProductA_test.log:”
+Creating ProductA test Image
+Build Start Time :  0:51:08,32
+Building Packages with product specific contents
+    Processing Registry.Version.pkg.xml
+    Processing Custom.Cmd.pkg.xml
+Creating Provisioning Package using D:\DescargasChrome\iot-adk-addonkit-3.2\Source-arm\Products\ProductA\prov\customizations.xml
+
+Microsoft (C) Windows Imaging and Configuration Designer
+
+ICD.exe: Build is in progress...
+ICD.exe: El paquete se ha creado y copiado correctamente en la ruta de salida
+    Processing Provisioning.Auto.pkg.xml
+Creating Image...
+"CreateImage ProductA test" failed with error 1”
+
+### Resultado
+
+## Alternativa 5: Instalación exitosa de Windows 10 IoT Core Mediante FFU Preconstruida
  
 ### Descripción
 Basándonos en el video [7], se investigó que el archivo ‘Windows_IoT_Core_RPI2_BUILD.zip’ descargado de [8], contiene una imagen ISO con un instalador que nos provee con una imagen FFU ‘flash.ffu’ ya preconstruida.
