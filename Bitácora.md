@@ -72,8 +72,13 @@ Esta opción de instalación **tampoco es viable**.
 # Semana 5:
 Del 7 de octubre al 13 de octubre
 
-## Alternativa 4: Utilizar archivos disponibles en Archive.org
+## Alternativa 4: Instalación exitosa de Windows 10 IoT Core Mediante FFU Preconstruida
+ 
 ### Descripción
+
+### Resultado
+
+
 
 
 
