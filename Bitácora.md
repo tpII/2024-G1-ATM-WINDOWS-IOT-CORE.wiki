@@ -171,7 +171,8 @@ Finalmente, tras ejecutar el comando “buildimage ProductA test” para crear l
 
 ![imagen17](https://github.com/user-attachments/assets/859e8911-c9a7-4dfc-85a2-55d6dc3e1598)
 
-Detalles del error dentro del archivo “D:\DescargasChrome\iot-adk-addonkit-3.2\Build\arm\ProductA_test.log:”
+Detalles del error dentro del archivo “D:\DescargasChrome\iot-adk-addonkit-3.2\Build\arm\ProductA_test.log:
+
 Creating ProductA test Image
 Build Start Time :  0:51:08,32
 Building Packages with product specific contents
