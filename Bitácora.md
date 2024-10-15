@@ -234,10 +234,10 @@ Ahora escribimos el comando “list disk” para visualizar los discos dentro de
 
 ![imagen5](https://github.com/user-attachments/assets/503713ca-0321-49a1-abf0-ff9ef8daee87)
 
-Luego de identificar el número de disco que fue asignado a nuestra tarjeta micro SD de 32 GB (en nuestro caso el “Disco 2”), salimos de la herramienta Diskpart con el comando ‘exit’ y sin cerrar el Windows Power Shell, escribimos el comando ‘dism.exe /Apply-Image /ImageFile:"[A]" /ApplyDrive:\\.\PhysicalDrive[B] /SkipPlatformCheck’ con los parámetros correspondientes. En ‘A’ se coloca la ubicación del archivo flash.ffu y en ‘B’ el número de disco (omitiendo los corchetes en ambos casos).
+Luego de identificar el número de disco que fue asignado a nuestra tarjeta micro SD de 32 GB (en nuestro caso el “Disco 2”), salimos de la herramienta Diskpart con el comando 'exit' y sin cerrar el Windows Power Shell, escribimos el comando 'dism.exe /Apply-Image /ImageFile:"[A]" /ApplyDrive:\\\\.\PhysicalDrive[B] /SkipPlatformCheck' con los parámetros correspondientes. En 'A' se coloca la ubicación del archivo flash.ffu y en 'B' el número de disco (omitiendo los corchetes en ambos casos).
 
 En nuestro caso, el comando completo fue:
-“dism.exe /Apply-Image /ImageFile:"C:\flash.ffu" /ApplyDrive:\\.\PhysicalDrive2 /SkipPlatformCheck”
+'dism.exe /Apply-Image /ImageFile:"C:\flash.ffu" /ApplyDrive:\\\\.\PhysicalDrive2 /SkipPlatformCheck'
 
 Luego de varios errores debido a que no hallaba la ruta especificada, pudimos solucionarlo al colocar el archivo FFU directamente en la ruta “C:\flash.ffu” y ejecutar el comando nuevamente. Tras el proceso de “Applying Image” se abrieron diferentes discos al finalizar, lo cual creemos que se debió a un error menor de Windows, pero el mismo no afectó el flash de la imagen.
 
