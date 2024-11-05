@@ -253,6 +253,12 @@ Con esto concluye la instalación del sistema operativo dentro de nuestra Raspbe
 
 La instalación fue exitosa y permitió ejecutar Windows 10 IoT Core en la Raspberry Pi sin problemas. El sistema operativo se cargó correctamente desde la tarjeta microSD tras un tiempo de espera de aproximadamente 10 minutos, necesario para la configuración del dispositivo.
 
+# Semana 6
+Del 14 al 20 de octubre
+
+# Semana 7
+Del 21 al 27 de octubre
+
 # Bibliografía
 [1] Documentación del Panel de Windows 10 IoT Core: https://learn.microsoft.com/es-es/previous-versions/windows/iot-core/connect-your-device/iotdashboard
 
