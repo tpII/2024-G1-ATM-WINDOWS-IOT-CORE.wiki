@@ -453,16 +453,41 @@ Luego de eso, se abrirá un nuevo portal similar al Windows Device Portal, el cu
 - Contraseña: p@ssw0rd
 En la contraseña, se debe ingresar el símbolo @ (arroba) y el número 0 (cero).
 
+Vamos a la sección “Remote” que se ubica en el panel de la izquierda y una vez allí, marcamos la opción Windows IoT Remote Server.
 
+![imagen33](https://github.com/user-attachments/assets/f107fe5e-a971-43a8-8ee4-b5927ff0301a)
 
+Como paso siguiente abrimos Powershell ejecutando como administrador e ingresamos el siguiente comando: winrm quickconfig
 
+Escribiremos "y" para aceptar las dos opciones que se nos presentan para habilitar la comunicación con otros dispositivos de la red local.
 
+![imagen34](https://github.com/user-attachments/assets/af5a8e2c-8db8-449b-a48f-fff184c84d6b)
 
-entonces describiremos todos los pasos realizados en orden para que no se repitan los mismos problemas. Ya que sino se realizan los pasos correctamente siempre veremos estos errores:
+Colocamos el siguiente comando: Set-Item WSMan:\localhost\Client\TrustedHosts -Value "192.168.0.138" -Force
+Dentro de “value” colocamos la dirección ip de la raspberry. Esto nos permitirá que el dispositivo sea confiable para el administrador y se pueda comunicar con él. Luego hacemos un ping a nuestro dispositivo para comprobar que se comunica satisfactoriamente con nuestra pc. Simplemente escribimos el comando “ping” seguido de la dirección ip de la raspberry.
 
+![imagen35](https://github.com/user-attachments/assets/636dd2a0-d449-4068-8509-2e751c428798)
 
+Al ver que todos los paquetes se han enviado y recibido correctamente procedemos con el siguiente comando: 
+Enter-PSSession -ComputerName 192.168.0.138 -Credential Administrator
+Luego de “ComputerName” colocamos nuevamente la dirección de la raspberry. 
+Se nos abrirá una ventana donde colocaremos el nombre del administrador y la contraseña por defecto del dispositivo que hemos mencionado anteriormente.
+Si colocamos todo correctamente, veremos lo siguiente:
 
+![imagen36](https://github.com/user-attachments/assets/7b7679a9-310a-41d2-bcee-cf8acd323a43)
 
+A partir de este momento, ya nos encontramos dentro el dispositivo. Ejecutamos el siguiente comando que se nos solicitaba para poder utilizar la terminal dentro de windows 10 iot core:
+reg ADD "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Embeddedmode\ProcessLauncher"
+
+![imagen37](https://github.com/user-attachments/assets/f8906907-b015-45db-a553-b54e827e50ca)
+
+### Resultado
+A pesar de que el problema de ejecutar comandos desde la terminal de Windows IoT Core persistió, logramos establecer comunicación con la Raspberry Pi a través de PowerShell en nuestro ordenador. Desde PowerShell, pudimos reiniciar y apagar el dispositivo correctamente, lo que confirmó que la comunicación era exitosa.
+
+## Instalación de Windows 10 ARM con una versión estable
+
+### Descripción
+En esta ocasión utilizaremos la versión de Windows 10 versión 1903 arm64. Lo hemos tomado de referencia del siguiente video: https://www.youtube.com/watch?v=OoTE-jqUUU0 []
 
 
 
