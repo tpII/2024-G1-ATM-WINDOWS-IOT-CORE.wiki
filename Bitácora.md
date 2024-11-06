@@ -406,7 +406,7 @@ Del 28 de octubre al 3 de noviembre
 
 ### Descripción
 Se descarga el archivo a partir del sitio oficial de Microsoft. [22]
-Se siguen exactamente los mismos pasos realizados para la versión 1607 compilación 14393 (Alternativa 5: Instalación exitosa de Windows 10 IoT Core versión 1607 mediante FFU preconstruida).
+Se siguen exactamente los mismos pasos realizados para la versión 1607 compilación 14393 (Alternativa 5: Instalación exitosa de Windows 10 IoT Core versión 1607 compilación 14393 mediante FFU preconstruida).
 
 ### Resultado
 La instalación fue exitosa y permitió ejecutar Windows 10 IoT Core en la Raspberry Pi sin problemas.
