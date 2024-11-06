@@ -444,9 +444,12 @@ Si todo está ingresado correctamente veremos lo siguiente:
 
 Al principio, se presentó un error al intentar acceder a localhost, ya que el navegador bloqueaba el acceso por una conexión no segura y no permitía continuar. Este problema se resolvió cambiando el navegador predeterminado, ya que en el nuevo navegador nos aparecía el mismo mensaje, pero ahora sí podíamos marcar la opción "continuar con una conexión insegura" al seleccionar "ver detalles". Además, el problema también se resolvió al actualizar Windows 10 a la versión más reciente en la PC.
 
-Luego abrimos una nueva pestaña y escribimos en la barra de búsqueda: http://”ip de nuestra raspberry”:8080
+Luego abrimos una nueva pestaña y escribimos en la barra de búsqueda: 
+http://”ip de nuestra raspberry”:8080
+
 La información la veremos en la interfaz gráfica de nuestro dispositivo. En nuestro caso la ip era: 192.168.0.163
-Entonces escribimos en la barra de búsqueda: http://192.168.0.163:8080
+Entonces escribimos en la barra de búsqueda: 
+http://192.168.0.163:8080
 
 Luego de eso, se abrirá un nuevo portal similar al Windows Device Portal, el cual pedirá nuevamente el usuario y la contraseña de nuestro dispositivo. Debemos ingresar los datos que configuramos al iniciar Windows 10 IoT Core en la Raspberry Pi. En caso de no haber configurado nada previamente (como fue nuestro caso), los datos por defecto son:
 - Usuario: Administrator
@@ -457,7 +460,9 @@ Vamos a la sección “Remote” que se ubica en el panel de la izquierda y una 
 
 ![imagen33](https://github.com/user-attachments/assets/f107fe5e-a971-43a8-8ee4-b5927ff0301a)
 
-Como paso siguiente abrimos Powershell ejecutando como administrador e ingresamos el siguiente comando: winrm quickconfig
+Como paso siguiente abrimos Powershell ejecutando como administrador e ingresamos el siguiente comando: 
+
+winrm quickconfig
 
 Escribiremos "y" para aceptar las dos opciones que se nos presentan para habilitar la comunicación con otros dispositivos de la red local.
 
