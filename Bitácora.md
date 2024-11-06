@@ -250,14 +250,142 @@ Dentro del almacenamiento de la microSD veremos lo siguiente:
 Con esto concluye la instalación del sistema operativo dentro de nuestra Raspberry.
 
 ### Resultado
-
 La instalación fue exitosa y permitió ejecutar Windows 10 IoT Core en la Raspberry Pi sin problemas. El sistema operativo se cargó correctamente desde la tarjeta microSD tras un tiempo de espera de aproximadamente 10 minutos, necesario para la configuración del dispositivo.
 
 # Semana 6
 Del 14 al 20 de octubre
 
+## Instalación de Visual Studio 2015
+
+### Descripción
+Contamos con la versión de Windows 10 IoT Core 1607 y número de compilación 14393. A partir de las especificaciones del sistema operativo instalado, se detallaba que Visual Studio 2015 update 3, contaba con el soporte necesario para dicha compilación.  
+Se procede a descargar este entorno de desarrollo a partir del sitio oficial de Microsoft: https://learn.microsoft.com/en-us/previous-versions/mt752379(v=vs.140) [17]
+Puede iniciar la descarga automáticamente clickeando en: https://aka.ms/vs/14/release/2015_Update3 [18]
+
+Una vez finalizada la descarga, ejecutamos el instalador:
+
+![vs2015](https://github.com/user-attachments/assets/701d758a-9fa5-4449-885c-de2844f01ecf)
+
+El sistema detectará si ya existe una instalación previa de Visual Studio 2015 (ya sea la versión base o alguna actualización anterior). En caso afirmativo, el instalador actualizará automáticamente todas las herramientas, bibliotecas y componentes a la versión Update 3.
+Se procede a realizar la instalación aceptando los permisos de administrador requeridos.
+
+![imagen1](https://github.com/user-attachments/assets/9e769b92-5d97-4b21-85f6-6e6b0f300fe3)
+
+Al visualizar el siguiente error, lo recomendable es seleccionar la opción “Download packages from the internet” para que el instalador descargue automáticamente los archivos faltantes o dañados.
+
+![imagen2png](https://github.com/user-attachments/assets/360a7703-82e3-459c-ba3f-49ad799e232d)
+
+Después de varios intentos con distintas opciones y de omitir la búsqueda de los paquetes dañados, el proceso llegó a un punto en el que no fue posible continuar, sin importar la opción seleccionada.
+
+![imagen3](https://github.com/user-attachments/assets/ec1b7258-de24-4e4e-ae82-2ad0f071f9a0)
+
+### Resultado
+A pesar de intentar la instalación de Visual Studio 2015 Update 3 desde el instalador oficial y de probar distintas opciones para reparar o descargar los paquetes dañados, el proceso no pudo completarse exitosamente. Cada intento resultó en un error que impidió la instalación, sin importar las opciones seleccionadas.
+
+## Instalación de Visual Studio Community 2022
+
+### Descripción
+Dado que no fue posible obtener versiones anteriores, optamos por instalar la última versión disponible Visual Studio Community 2022 desde el sitio oficial de Microsoft. https://visualstudio.microsoft.com/es/downloads/[19]
+
+![imagen4](https://github.com/user-attachments/assets/181216ab-257d-4bb3-93d0-ccfe9e0a4a58)
+
+Antes de seguir con la instalación, añadimos las siguientes herramientas:
+
+![imagen5](https://github.com/user-attachments/assets/4b58a035-99e2-4b68-bbbf-6770f98f6bfa)
+
+### Resultado
+La instalación de Visual Studio Community 2022 se completó con éxito, y las herramientas adicionales se integraron correctamente al entorno. Aún así, es recomendable monitorear la compatibilidad del proyecto con Visual Studio 2022, dado que ciertas funciones o bibliotecas específicas podrían comportarse de manera diferente en comparación con la versión recomendada.
+
 # Semana 7
 Del 21 al 27 de octubre
+
+## Instalación de Windows 11 para arquitectura ARM
+
+Considerando la posibilidad de probar un sistema operativo no específicamente diseñado para IoT, decidimos realizar una prueba de funcionamiento en la Raspberry Pi integrando Windows 11.
+
+Descargamos la herramienta para crear una imagen ISO para Raspberry. https://worproject.com/downloads[20]
+
+Debemos asegurarnos de cumplir con los requisitos mencionados en el sitio web para poder seguir con la descarga e instalación de Windows 10. Seleccionamos la opción “Download version 2.3.1”.
+
+![imagen6](https://github.com/user-attachments/assets/7f0d6a00-ec76-4238-ade0-2f376acc87f4)
+
+Extraemos el contenido en una carpeta:
+
+![imagen7](https://github.com/user-attachments/assets/5b66a7cf-c77e-41ec-a532-5b73046e97b2)
+
+Ahora nos dirigimos a la página UUP dump. https://uupdump.net/[21]
+
+
+Elegimos la opción “arm64” que está incluida en  “Latest Public Release build”.
+
+![imagen8](https://github.com/user-attachments/assets/f2f4c4d7-fa5e-4b02-ab38-871f8a11f695)
+
+Seleccionamos la última versión estable de Windows que aparezca, en nuestro caso:
+
+![imagen9](https://github.com/user-attachments/assets/96ae0cba-6988-4c2d-bb50-e9856769ea47)
+
+Elegimos el idioma y damos “Next”.
+
+![imagen10](https://github.com/user-attachments/assets/d976860b-e50c-4b0f-a760-7b7dbf009ec0)
+
+Seleccionamos la versión Pro y desmarcamos la versión Home.
+
+![imagen11](https://github.com/user-attachments/assets/fbc5fe6c-c196-4d89-83bb-de8a1d13a1a8)
+
+Dejamos marcadas solamente las opciones que se presentan a continuación y clickeamos en “Create download package” para que empiece la descarga del paquete:
+
+![imagen12](https://github.com/user-attachments/assets/d3407665-5baf-4bfb-848b-349d90892fc0)
+
+Al finalizar la descarga, extraemos el contenido del archivo en una carpeta.
+
+![imagen13](https://github.com/user-attachments/assets/53156334-0734-46c9-af34-4242ad5a3bd3)
+
+Ingresamos dentro de la carpeta extraída y ejecutaremos como administrador el archivo “uup_dowload_windows.cmd”.
+
+![imagen14](https://github.com/user-attachments/assets/3a779c5c-3ab8-4b0d-ac19-398c127aa23b)
+
+En caso de visualizar una advertencia de seguridad “Windows protegió su PC”, solo debemos hacer click en “Más información” y luego en “Ejecutar de todas formas”. A partir de este momento se abrirá la terminal de comandos (cmd) de Windows, y comenzará la instalación de los componentes necesarios. Este proceso puede tardar un tiempo considerable (en nuestro caso, aproximadamente 3 horas y media) dependiendo de la velocidad de nuestro ordenador. Es importante no cerrar la terminal hasta que la instalación haya finalizado exitosamente.
+
+![imagen15](https://github.com/user-attachments/assets/4668b1ce-6a83-4c94-a4ff-1f30d1dab375)
+
+Al finalizar la operación deberemos visualizar lo siguiente:
+
+![imagen16](https://github.com/user-attachments/assets/78cc1d71-8b26-4687-bdca-cde7f9d076aa)
+
+Regresamos a la carpeta que habíamos extraído al principio con el creador de imágenes para nuestra Raspberry y ejecutamos el archivo WoR.exe.
+
+![imagen17](https://github.com/user-attachments/assets/1e698c2a-b965-4860-aaee-5266b2fc5245)
+
+A continuación colocaremos nuestra micro SD que previamente ha sido formateada en formato FAT32.
+
+Seleccionamos el idioma:
+
+![imagen18](https://github.com/user-attachments/assets/e5b91448-e930-42dd-8965-0438a29685e3)
+
+Elegimos nuestra micro SD para almacenar el sistema operativo y el modelo de Raspberry que tenemos:
+
+![imagen19](https://github.com/user-attachments/assets/0ca7d3a9-507e-4ab0-9759-a74b04d7c3f6)
+
+Seleccionamos la imagen ISO que se nos ha creado luego de ejecutar el archivo “uup_dowload_windows.cmd” dentro de esa misma carpeta y esperamos que se monte la imagen.
+
+![imagen20](https://github.com/user-attachments/assets/718db13f-1876-4850-86d2-8bc3a071383b)
+
+Aceptamos las condiciones de la licencia las veces que aparezca (dos veces en nuestro caso), y finalmente hacemos click en instalar:
+
+![imagen21](https://github.com/user-attachments/assets/bbea977f-289c-4f69-97c0-38361d2590f6)
+
+Verificamos que todo el contenido esté dentro de nuestra micro SD y ya tenemos todo listo para colocarla en nuestra Raspberry.
+
+![imagen22](https://github.com/user-attachments/assets/900c87cf-803d-42da-a068-2a311975a16b)
+
+Después de varios intentos de instalación y tras esperar aproximadamente una hora en el proceso, se llega a la parte de configuración del idioma. Sin embargo, el sistema deja de responder, se reinicia automáticamente y comienza el proceso desde el principio. Una posible causa de este problema es que Windows 11 requiere un mínimo de 4 GB de RAM para funcionar correctamente, mientras que nuestra Raspberry Pi solo cuenta con 1 GB de RAM.
+
+Esto es lo que observamos cada vez que volvía a reiniciarse el sistema operativo:
+
+![imagen23](https://github.com/user-attachments/assets/42fc1c39-c28c-4bd9-a15e-d1b4878acff5)
+
+
+
 
 # Bibliografía
 [1] Documentación del Panel de Windows 10 IoT Core: https://learn.microsoft.com/es-es/previous-versions/windows/iot-core/connect-your-device/iotdashboard
