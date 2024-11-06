@@ -304,7 +304,7 @@ Del 21 al 27 de octubre
 ### Descripción
 Considerando la posibilidad de probar un sistema operativo no específicamente diseñado para IoT, decidimos realizar una prueba de funcionamiento en la Raspberry Pi integrando Windows 11.
 
-Descargamos la herramienta para crear una imagen ISO para Raspberry. https://worproject.com/downloads[20]
+Descargamos la herramienta para crear una imagen ISO para Raspberry. https://worproject.com/downloads [20]
 
 Debemos asegurarnos de cumplir con los requisitos mencionados en el sitio web para poder seguir con la descarga e instalación de Windows 10. Seleccionamos la opción “Download version 2.3.1”.
 
@@ -314,7 +314,7 @@ Extraemos el contenido en una carpeta:
 
 ![imagen7](https://github.com/user-attachments/assets/5b66a7cf-c77e-41ec-a532-5b73046e97b2)
 
-Ahora nos dirigimos a la página UUP dump. https://uupdump.net/[21]
+Ahora nos dirigimos a la página UUP dump. https://uupdump.net/ [21]
 
 
 Elegimos la opción “arm64” que está incluida en  “Latest Public Release build”.
@@ -404,7 +404,7 @@ Del 28 de octubre al 3 de noviembre
 ## Instalación de Windows 10 IoT Core versión 1703 compilación 15063
 
 ### Descripción
-Se descarga el archivo a partir del sitio oficial de Microsoft.[22]
+Se descarga el archivo a partir del sitio oficial de Microsoft. https://www.microsoft.com/en-ca/download/details.aspx?id=55029 [22]
 Se siguen exactamente los mismos pasos realizados para la versión 1607 compilación 14393 (Alternativa 5: Instalación exitosa de Windows 10 IoT Core versión 1607 mediante FFU preconstruida).
 
 ### Resultado
@@ -463,13 +463,17 @@ Escribiremos "y" para aceptar las dos opciones que se nos presentan para habilit
 
 ![imagen34](https://github.com/user-attachments/assets/af5a8e2c-8db8-449b-a48f-fff184c84d6b)
 
-Colocamos el siguiente comando: Set-Item WSMan:\localhost\Client\TrustedHosts -Value "192.168.0.138" -Force
+Colocamos el siguiente comando: 
+Set-Item WSMan:\localhost\Client\TrustedHosts -Value "192.168.0.138" -Force
+
 Dentro de “value” colocamos la dirección ip de la raspberry. Esto nos permitirá que el dispositivo sea confiable para el administrador y se pueda comunicar con él. Luego hacemos un ping a nuestro dispositivo para comprobar que se comunica satisfactoriamente con nuestra pc. Simplemente escribimos el comando “ping” seguido de la dirección ip de la raspberry.
 
 ![imagen35](https://github.com/user-attachments/assets/636dd2a0-d449-4068-8509-2e751c428798)
 
 Al ver que todos los paquetes se han enviado y recibido correctamente procedemos con el siguiente comando: 
+
 Enter-PSSession -ComputerName 192.168.0.138 -Credential Administrator
+
 Luego de “ComputerName” colocamos nuevamente la dirección de la raspberry. 
 Se nos abrirá una ventana donde colocaremos el nombre del administrador y la contraseña por defecto del dispositivo que hemos mencionado anteriormente.
 Si colocamos todo correctamente, veremos lo siguiente:
@@ -477,6 +481,7 @@ Si colocamos todo correctamente, veremos lo siguiente:
 ![imagen36](https://github.com/user-attachments/assets/7b7679a9-310a-41d2-bcee-cf8acd323a43)
 
 A partir de este momento, ya nos encontramos dentro el dispositivo. Ejecutamos el siguiente comando que se nos solicitaba para poder utilizar la terminal dentro de windows 10 iot core:
+
 reg ADD "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Embeddedmode\ProcessLauncher"
 
 ![imagen37](https://github.com/user-attachments/assets/f8906907-b015-45db-a553-b54e827e50ca)
@@ -487,7 +492,7 @@ A pesar de que el problema de ejecutar comandos desde la terminal de Windows IoT
 ## Instalación de Windows 10 ARM con una versión estable
 
 ### Descripción
-En esta ocasión utilizaremos la versión de Windows 10 versión 1903 arm64. Lo hemos tomado de referencia del siguiente video: https://www.youtube.com/watch?v=OoTE-jqUUU0 []
+En esta ocasión utilizaremos la versión de Windows 10 versión 1903 arm64. Lo hemos tomado de referencia del siguiente video: https://www.youtube.com/watch?v=OoTE-jqUUU0 [23]
 
 
 
