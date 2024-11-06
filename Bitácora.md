@@ -258,9 +258,9 @@ Del 14 al 20 de octubre
 ## Instalación de Visual Studio 2015
 
 ### Descripción
-Contamos con la versión de Windows 10 IoT Core 1607 y número de compilación 14393. A partir de las especificaciones del sistema operativo instalado, se detallaba que Visual Studio 2015 update 3, contaba con el soporte necesario para dicha compilación.  
-Se procede a descargar este entorno de desarrollo a partir del sitio oficial de Microsoft: https://learn.microsoft.com/en-us/previous-versions/mt752379(v=vs.140) [17]
-Puede iniciar la descarga automáticamente clickeando en: https://aka.ms/vs/14/release/2015_Update3 [18]
+Contamos con la versión de Windows 10 IoT Core 1607 y número de compilación 14393. A partir de las especificaciones del sistema operativo instalado, se detallaba que Visual Studio 2015 Update 3, contaba con el soporte necesario para dicha compilación.  
+Se procede a descargar este entorno de desarrollo a partir del sitio oficial de Microsoft. [17]
+Puede iniciar la descarga automáticamente clickeando en [18].
 
 Una vez finalizada la descarga, ejecutamos el instalador:
 
@@ -285,7 +285,7 @@ A pesar de intentar la instalación de Visual Studio 2015 Update 3 desde el inst
 ## Instalación de Visual Studio Community 2022
 
 ### Descripción
-Dado que no fue posible obtener versiones anteriores, optamos por instalar la última versión disponible Visual Studio Community 2022 desde el sitio oficial de Microsoft. https://visualstudio.microsoft.com/es/downloads/[19]
+Dado que no fue posible obtener versiones anteriores, optamos por instalar la última versión disponible Visual Studio Community 2022 desde el sitio oficial de Microsoft. [19]
 
 ![imagen4](https://github.com/user-attachments/assets/181216ab-257d-4bb3-93d0-ccfe9e0a4a58)
 
@@ -304,7 +304,7 @@ Del 21 al 27 de octubre
 ### Descripción
 Considerando la posibilidad de probar un sistema operativo no específicamente diseñado para IoT, decidimos realizar una prueba de funcionamiento en la Raspberry Pi integrando Windows 11.
 
-Descargamos la herramienta para crear una imagen ISO para Raspberry. https://worproject.com/downloads [20]
+Descargamos la herramienta para crear una imagen ISO para Raspberry desde la página Wordproject. [20]
 
 Debemos asegurarnos de cumplir con los requisitos mencionados en el sitio web para poder seguir con la descarga e instalación de Windows 10. Seleccionamos la opción “Download version 2.3.1”.
 
@@ -314,7 +314,7 @@ Extraemos el contenido en una carpeta:
 
 ![imagen7](https://github.com/user-attachments/assets/5b66a7cf-c77e-41ec-a532-5b73046e97b2)
 
-Ahora nos dirigimos a la página UUP dump. https://uupdump.net/ [21]
+Ahora nos dirigimos al sitio web de UUP dump. [21]
 
 
 Elegimos la opción “arm64” que está incluida en  “Latest Public Release build”.
@@ -404,7 +404,7 @@ Del 28 de octubre al 3 de noviembre
 ## Instalación de Windows 10 IoT Core versión 1703 compilación 15063
 
 ### Descripción
-Se descarga el archivo a partir del sitio oficial de Microsoft. https://www.microsoft.com/en-ca/download/details.aspx?id=55029 [22]
+Se descarga el archivo a partir del sitio oficial de Microsoft. [22]
 Se siguen exactamente los mismos pasos realizados para la versión 1607 compilación 14393 (Alternativa 5: Instalación exitosa de Windows 10 IoT Core versión 1607 mediante FFU preconstruida).
 
 ### Resultado
@@ -500,10 +500,9 @@ A pesar de que el problema de ejecutar comandos desde la terminal de Windows IoT
 ## Instalación de Windows 10 ARM con una versión estable
 
 ### Descripción
-En esta ocasión utilizaremos la versión de Windows 10 versión 1903 arm64. Lo hemos tomado de referencia del siguiente video: https://www.youtube.com/watch?v=OoTE-jqUUU0 [23]
+En esta ocasión utilizaremos la versión de Windows 10 versión 1903 arm64. Lo hemos tomado de referencia del video [23].
 
-Primero nos dirigimos al repositorio de github donde descargaremos la herramienta necesaria: 
-https://github.com/WOA-Project/WOA-Deployer-Rpi [24]
+Primero nos dirigimos al repositorio de github donde descargaremos la herramienta necesaria [24].
 
 Una vez allí, vamos a la sección de releases, ubicamos la versión “WOA Deployer 2.1.1 for Raspberry Pi”, y desde los “Assets” descargamos el archivo “WOA.Deployer.zip”.
 
@@ -513,7 +512,7 @@ Extraemos el contenido en una carpeta y buscamos el archivo “WoaDeployer.exe�
 
 ![imagen39](https://github.com/user-attachments/assets/81ad4c86-93da-4d9d-991c-a77346f49c91)
 
-Luego nos dirigimos a la página de UUP RG https://uup.rg-adguard.net/ [25]
+Luego nos dirigimos al sitio web de UUP RG. [25]
 
 Rellenamos los campos de la siguiente manera:
 
@@ -547,9 +546,9 @@ Además, probamos con todas las versiones disponibles de "WOA Deployer" en el re
 ## Instalación Windows 10 IoT Core Versión 1809 compilación 17763
 
 ### Descripción
-Luego de haber descartado la opción de instalar Windows 10 Iot Core versión 1809, siendo esta la última lanzada por Microsoft, finalmente el equipo logró encontrar la imagen ffu preconstruida dentro del sitio web. https://rendered-obsolete.github.io/2018/09/02/win10-iot-core-raspi.html [26]
+Luego de haber descartado la opción de instalar Windows 10 Iot Core versión 1809, siendo esta la última lanzada por Microsoft, finalmente el equipo logró encontrar la imagen ffu preconstruida dentro del sitio web Rendered Obsolete. [26]
 
-Podemos iniciar la descarga automáticamente haciendo click en https://go.microsoft.com/fwlink/?LinkId=846058 [27]
+Podemos iniciar la descarga automáticamente haciendo click en [27].
 
 Seguimos exactamente los mismos pasos que hemos realizado para la instalación y preparación de la imagen FFU con el archivo de Windows 10 IoT Core 1607 y 1703 explicado anteriormente.
 
@@ -592,4 +591,28 @@ La instalación de la versión 1809 de Windows 10 IoT Core fue exitosa. Las apli
 
 [15] Video de instalación de Windows IoT Core en Raspberry Pi 2 usando imagen ya construida: https://www.youtube.com/watch?v=jIoaWfG71EM&t=784s
 
-[16] Descarga de la imagen ISO con el instalador de la imagen FFU de IoT Core: https://www.microsoft.com/en-us/download/details.aspx?id=53360
+[16] Descarga de la imagen ISO con el instalador de la imagen FFU de IoT Core versión 1607:
+https://www.microsoft.com/en-us/download/details.aspx?id=53360
+
+[17] Sitio oficial de Microsoft con la documentación de Visual Studio 2015: https://learn.microsoft.com/en-us/previous-versions/mt752379(v=vs.140) 
+
+[18] Descarga de Visual Studio 2015: https://aka.ms/vs/14/release/2015_Update3
+
+[19] Sitio oficial de Microsoft para la descarga de Visual Studio Community 2022: https://visualstudio.microsoft.com/es/downloads/
+
+[20] Sitio web de Wordproject: https://worproject.com/downloads 
+
+[21] Sitio web de UUP dump: https://uupdump.net/
+
+[22] Descarga de la imagen ISO con el instalador de la imagen FFU de IoT Core versión 1703: 
+https://www.microsoft.com/en-ca/download/details.aspx?id=55029
+
+[23] Video explicativo para la instalación de Windows 10 versión 1903 arm64 : https://www.youtube.com/watch?v=OoTE-jqUUU0
+
+[24] Repositorio en github de WoaDeployer: https://github.com/WOA-Project/WOA-Deployer-Rpi 
+
+[25] Sitio web de UUP RG: https://uup.rg-adguard.net/ 
+
+[26] Sitio web de Rendered Obsolete: https://rendered-obsolete.github.io/2018/09/02/win10-iot-core-raspi.html 
+
+[27] Descarga de la imagen ISO con el instalador de la imagen FFU de IoT Core versión 1809: https://go.microsoft.com/fwlink/?LinkId=846058 
