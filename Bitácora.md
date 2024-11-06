@@ -382,7 +382,7 @@ Después de varios intentos de instalación y tras esperar aproximadamente una h
 
 Esto es lo que observamos cada vez que volvía a reiniciarse el sistema operativo:
 
-![imagen23](https://github.com/user-attachments/assets/42fc1c39-c28c-4bd9-a15e-d1b4878acff5)
+![imagen23](https://github.com/user-attachments/assets/81295118-672b-4d15-a47c-127c7a0e8f48)
 
 
 
