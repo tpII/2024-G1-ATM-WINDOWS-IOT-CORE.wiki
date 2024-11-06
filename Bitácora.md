@@ -208,7 +208,7 @@ Creating Image...
 ### Resultado
 A pesar de haber seguido los pasos indicados por la guía, el proceso de construcción de la imagen FFU para Windows 10 IoT Core presentó múltiples errores. A pesar de estos inconvenientes, algunos de los paquetes y configuraciones fueron generados correctamente, pero el paso final para la creación de la imagen resultó en un fallo.
 
-## Alternativa 5: Instalación exitosa de Windows 10 IoT Core versión 1607 mediante FFU preconstruida
+## Alternativa 5: Instalación exitosa de Windows 10 IoT Core versión 1607 compilación 14393 mediante FFU preconstruida
  
 ### Descripción
 Basándonos en el video [15], se investigó que el archivo ‘Windows_IoT_Core_RPI2_BUILD.zip’ descargado de [16], contiene una imagen ISO con un instalador que nos provee con una imagen FFU ‘flash.ffu’ ya preconstruida.
