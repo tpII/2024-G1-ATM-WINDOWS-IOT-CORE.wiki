@@ -208,7 +208,7 @@ Creating Image...
 ### Resultado
 A pesar de haber seguido los pasos indicados por la guía, el proceso de construcción de la imagen FFU para Windows 10 IoT Core presentó múltiples errores. A pesar de estos inconvenientes, algunos de los paquetes y configuraciones fueron generados correctamente, pero el paso final para la creación de la imagen resultó en un fallo.
 
-## Alternativa 5: Instalación exitosa de Windows 10 IoT Core Mediante FFU Preconstruida
+## Alternativa 5: Instalación exitosa de Windows 10 IoT Core versión 1607 mediante FFU preconstruida
  
 ### Descripción
 Basándonos en el video [15], se investigó que el archivo ‘Windows_IoT_Core_RPI2_BUILD.zip’ descargado de [16], contiene una imagen ISO con un instalador que nos provee con una imagen FFU ‘flash.ffu’ ya preconstruida.
@@ -397,6 +397,72 @@ Escribimos en la barra de búsqueda de UUP dump [21] “Windows 10 22h2” para 
 
 ### Resultado
 A pesar de seguir el mismo procedimiento que para la instalación de Windows 11, el sistema operativo nunca inició. Después de más de 6 horas de espera, no se logró completar el arranque del sistema. Podría decirse que la Raspberry Pi no es capaz de soportar adecuadamente esta versión de Windows 10 debido a limitaciones de hardware.
+
+# Semana 8
+Del 28 de octubre al 3 de noviembre
+
+## Instalación de Windows 10 IoT Core versión 1703 compilación 15063
+
+### Descripción
+Se descarga el archivo a partir del sitio oficial de Microsoft.[22]
+Se siguen exactamente los mismos pasos realizados para la versión 1607 compilación 14393 (Alternativa 5: Instalación exitosa de Windows 10 IoT Core versión 1607 mediante FFU preconstruida).
+
+### Resultado
+La instalación fue exitosa y permitió ejecutar Windows 10 IoT Core en la Raspberry Pi sin problemas.
+
+## Pruebas de Windows 10 IoT Core versión 1607
+
+### Descripción
+Al intentar usar la terminal dentro de la Raspberry Pi, se presentó un problema que indicaba la necesidad de habilitar los comandos ejecutándolos como administrador. Sin embargo, esto no fue posible directamente en el dispositivo, ya que no hay forma de abrir la terminal con privilegios de administrador desde la Raspberry Pi. El mensaje sugirió que esta acción debía realizarse externamente, ya sea a través de Windows Device Portal o PowerShell. Al intentar resolverlo mediante Windows Device Portal, no se logró con éxito ya que esta versión no contaba con la interfaz necesaria para realizar la configuración por este método, por lo que se optó por utilizar PowerShell.
+
+![imagen25](https://github.com/user-attachments/assets/ce79e58d-1c58-4d9c-9a91-4c1d7178c5c4)
+
+Se presentaron diferentes errores al realizar la conexión con el dispositivo:
+
+![imagen26](https://github.com/user-attachments/assets/bbef28df-7911-45dc-8e69-f71c5ab52c03)
+
+![imagen27](https://github.com/user-attachments/assets/a1d10cfa-f302-4d43-b00d-d02dec820731)
+
+![imagen28](https://github.com/user-attachments/assets/027d6752-7d7c-4c8b-92d4-78d05e7114bc)
+
+Describiremos todos los pasos realizados de forma ordenada para que no se repitan los mismos problemas.
+
+Primero habilitamos la opción "Para programadores" de Windows. Para ello, accedemos a la barra de búsqueda y abrimos la sección de "Configuración". Luego, nos dirigimos a "Actualización y seguridad".
+Habilitamos las siguientes opciones:
+
+![imagen29](https://github.com/user-attachments/assets/991ea8ca-0f0c-4267-afc7-0c94ea9a29af)
+
+Podemos elegir el nombre del usuario y la contraseña que deseamos. Luego ejecutamos el localhost y se nos abrirá en nuestro navegador predeterminado, allí nos pedirá que ingresemos el usuario y la contraseña que hemos establecido.
+
+![imagen30](https://github.com/user-attachments/assets/5bd39516-79c4-47f9-bf55-71d8d2d7de83)
+
+![imagen31](https://github.com/user-attachments/assets/60f3343c-6b6e-43e0-a26a-3debdccf3e47)
+
+Si todo está ingresado correctamente veremos lo siguiente:
+
+![imagen32](https://github.com/user-attachments/assets/992a668c-f20f-4b33-a8a8-45920edafef5)
+
+Al principio, se presentó un error al intentar acceder a localhost, ya que el navegador bloqueaba el acceso por una conexión no segura y no permitía continuar. Este problema se resolvió cambiando el navegador predeterminado, ya que en el nuevo navegador nos aparecía el mismo mensaje, pero ahora sí podíamos marcar la opción "continuar con una conexión insegura" al seleccionar "ver detalles". Además, el problema también se resolvió al actualizar Windows 10 a la versión más reciente en la PC.
+
+Luego abrimos una nueva pestaña y escribimos en la barra de búsqueda: http://”ip de nuestra raspberry”:8080
+La información la veremos en la interfaz gráfica de nuestro dispositivo. En nuestro caso la ip era: 192.168.0.163
+Entonces escribimos en la barra de búsqueda: http://192.168.0.163:8080
+
+Luego de eso, se abrirá un nuevo portal similar al Windows Device Portal, el cual pedirá nuevamente el usuario y la contraseña de nuestro dispositivo. Debemos ingresar los datos que configuramos al iniciar Windows 10 IoT Core en la Raspberry Pi. En caso de no haber configurado nada previamente (como fue nuestro caso), los datos por defecto son:
+- Usuario: Administrator
+- Contraseña: p@ssw0rd
+En la contraseña, se debe ingresar el símbolo @ (arroba) y el número 0 (cero).
+
+
+
+
+
+
+entonces describiremos todos los pasos realizados en orden para que no se repitan los mismos problemas. Ya que sino se realizan los pasos correctamente siempre veremos estos errores:
+
+
+
+
 
 
 
