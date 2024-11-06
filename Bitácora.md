@@ -562,9 +562,11 @@ La instalación de la versión 1809 de Windows 10 IoT Core fue exitosa. Las apli
 
 
 # Bibliografía
-[1] Documentación del Panel de Windows 10 IoT Core: https://learn.microsoft.com/es-es/previous-versions/windows/iot-core/connect-your-device/iotdashboard
+[1] Documentación del Panel de Windows 10 IoT Core: 
+https://learn.microsoft.com/es-es/previous-versions/windows/iot-core/connect-your-device/iotdashboard
 
-[2] Enlace a la versión de Windows 10 IoT Core 1607 (visitado el 09/10/2024): https://archive.org/details/windows-10-iot-core-version-1607
+[2] Enlace a la versión de Windows 10 IoT Core 1607 (visitado el 09/10/2024): 
+https://archive.org/details/windows-10-iot-core-version-1607
 
 [3] Enlace a la versión de Windows 10 IoT Core 1703 (visitado el 09/10/2024): https://archive.org/details/en_windows_10_iot_core_version_1703_update_march_2017_arm_x86_x64_dvd_10216670
 
@@ -576,11 +578,14 @@ La instalación de la versión 1809 de Windows 10 IoT Core fue exitosa. Las apli
 
 [7] Repositorio de PINN: https://github.com/procount/pinn-os/tree/master/mctest
 
-[8] Guía de manufacturación de IoT Core para v5.x: https://github.com/ms-iot/iot-adk-addonkit/blob/17134/Docs/iot-core-manufacturing-guide.md
+[8] Guía de manufacturación de IoT Core para v5.x: 
+https://github.com/ms-iot/iot-adk-addonkit/blob/17134/Docs/iot-core-manufacturing-guide.md
 
-[9] Get the tools needed to customize Windows IoT Core: https://github.com/ms-iot/iot-adk-addonkit/blob/17134/Docs/set-up-your-pc-to-customize-iot-core.md
+[9] Get the tools needed to customize Windows IoT Core: 
+https://github.com/ms-iot/iot-adk-addonkit/blob/17134/Docs/set-up-your-pc-to-customize-iot-core.md
 
-[10] Paquetes oficiales de Windows 10 IoT Core para la versión 1703 build 15063: https://www.microsoft.com/en-us/download/details.aspx?id=55031
+[10] Paquetes oficiales de Windows 10 IoT Core para la versión 1703 build 15063: 
+https://www.microsoft.com/en-us/download/details.aspx?id=55031
 
 [11] Versiones de Windows ADK: https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install#other-adk-downloads
 
@@ -590,12 +595,14 @@ La instalación de la versión 1809 de Windows 10 IoT Core fue exitosa. Las apli
 
 [14] Laboratorio 1: Crear una imagen básica: https://github.com/ms-iot/iot-adk-addonkit/blob/17134/Docs/create-a-basic-image.md
 
-[15] Video de instalación de Windows IoT Core en Raspberry Pi 2 usando imagen ya construida: https://www.youtube.com/watch?v=jIoaWfG71EM&t=784s
+[15] Video de instalación de Windows IoT Core en Raspberry Pi 2 usando imagen ya construida: 
+https://www.youtube.com/watch?v=jIoaWfG71EM&t=784s
 
 [16] Descarga de la imagen ISO con el instalador de la imagen FFU de IoT Core versión 1607:
 https://www.microsoft.com/en-us/download/details.aspx?id=53360
 
-[17] Sitio oficial de Microsoft con la documentación de Visual Studio 2015: https://learn.microsoft.com/en-us/previous-versions/mt752379(v=vs.140) 
+[17] Sitio oficial de Microsoft con la documentación de Visual Studio 2015: 
+https://learn.microsoft.com/en-us/previous-versions/mt752379(v=vs.140) 
 
 [18] Descarga de Visual Studio 2015: https://aka.ms/vs/14/release/2015_Update3
 
@@ -616,4 +623,5 @@ https://www.microsoft.com/en-ca/download/details.aspx?id=55029
 
 [26] Sitio web de Rendered Obsolete: https://rendered-obsolete.github.io/2018/09/02/win10-iot-core-raspi.html 
 
-[27] Descarga de la imagen ISO con el instalador de la imagen FFU de IoT Core versión 1809: https://go.microsoft.com/fwlink/?LinkId=846058 
+[27] Descarga de la imagen ISO con el instalador de la imagen FFU de IoT Core versión 1809: 
+https://go.microsoft.com/fwlink/?LinkId=846058 
