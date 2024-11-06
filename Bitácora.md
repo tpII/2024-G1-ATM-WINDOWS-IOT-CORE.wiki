@@ -454,6 +454,7 @@ http://192.168.0.163:8080
 Luego de eso, se abrirá un nuevo portal similar al Windows Device Portal, el cual pedirá nuevamente el usuario y la contraseña de nuestro dispositivo. Debemos ingresar los datos que configuramos al iniciar Windows 10 IoT Core en la Raspberry Pi. En caso de no haber configurado nada previamente (como fue nuestro caso), los datos por defecto son:
 - Usuario: Administrator
 - Contraseña: p@ssw0rd
+
 En la contraseña, se debe ingresar el símbolo @ (arroba) y el número 0 (cero).
 
 Vamos a la sección “Remote” que se ubica en el panel de la izquierda y una vez allí, marcamos la opción Windows IoT Remote Server.
@@ -499,6 +500,43 @@ A pesar de que el problema de ejecutar comandos desde la terminal de Windows IoT
 ### Descripción
 En esta ocasión utilizaremos la versión de Windows 10 versión 1903 arm64. Lo hemos tomado de referencia del siguiente video: https://www.youtube.com/watch?v=OoTE-jqUUU0 [23]
 
+Primero nos dirigimos al repositorio de github donde descargaremos la herramienta necesaria: 
+https://github.com/WOA-Project/WOA-Deployer-Rpi [24]
+
+Una vez allí, vamos a la sección de releases, ubicamos la versión “WOA Deployer 2.1.1 for Raspberry Pi”, y desde los “Assets” descargamos el archivo “WOA.Deployer.zip”.
+
+![imagen38](https://github.com/user-attachments/assets/69c69dcf-2807-4738-9288-1f3616a30e12)
+
+Extraemos el contenido en una carpeta y buscamos el archivo “WoaDeployer.exe”.
+
+![imagen39](https://github.com/user-attachments/assets/81ad4c86-93da-4d9d-991c-a77346f49c91)
+
+Luego nos dirigimos a la página de UUP RG https://uup.rg-adguard.net/ [25]
+
+Rellenamos los campos de la siguiente manera:
+
+![imagen40](https://github.com/user-attachments/assets/ada3be9a-1d35-40a3-a078-aed90a64bc8f)
+
+Luego descargamos el archivo ".cmd" que se nos generó, el cual contiene los scripts necesarios para crear la imagen ISO de Windows 10.
+Al descargarse ejecutamos como administrador el siguiente archivo:
+
+![imagen41](https://github.com/user-attachments/assets/7c43a9f0-b656-4f90-8446-3d46f8f24e89)
+
+Ejecutamos el archivo como administrador y presionamos "enter" para iniciar la instalación, siguiendo el mismo procedimiento que con los archivos descargados desde UUP dump. El proceso puede tardar varias horas, dependiendo de la velocidad del ordenador (6 horas en nuestro caso).
+Es importante no mover el archivo de ubicación. Debe ejecutarse desde su carpeta predeterminada de "Descargas", ya que si se cambia de lugar, podrían ocurrir conflictos al intentar encontrar las rutas necesarias para la instalación, debido a que la configuración predeterminada está hecha para esa ubicación.
+Además, debemos desactivar temporalmente la protección del antivirus del ordenador, ya que, de lo contrario, la descarga podría interrumpirse y generar errores durante el proceso.
+Al finalizar la ejecución veremos lo siguiente:
+
+![imagen42](https://github.com/user-attachments/assets/ed0f00dd-0b40-485f-8a91-00c9f32d2869)
+
+Colocamos nuestra memoria micro SD previamente formateada en FAT32 y abrimos el archivo “WoaDeployer.exe”.
+Seleccionamos el disco que hace referencia a nuestra micro SD y buscamos el archivo ".wim". Para encontrar este archivo, debemos ir a "Este equipo", veremos un disco adicional que no corresponde a la micro SD, sino a la unidad generada tras la ejecución del script con las herramientas de Windows 10 ARM. Cuando nos encontramos dentro del disco vamos a la siguiente ruta: sources\install.wim:
+
+![imagen43](https://github.com/user-attachments/assets/c12cb60e-fe3e-4f23-87bf-879d56dc50b7)
+
+### Resultado
+Al momento de seleccionar el archivo "install.wim" y proceder con la herramienta "WOA Deployer", la aplicación se cerraba automáticamente sin completar el proceso. Ejecutar el script que contiene las herramientas necesarias para Windows 10 de forma reiterada y diferentes ordenadores, pensando que los archivos no se habían generado correctamente, pero el mismo problema persistió: la herramienta se cerraba sin ofrecer ningún mensaje de error.
+Además, probamos con todas las versiones disponibles de "WOA Deployer" en el repositorio de GitHub, pero el comportamiento se mantuvo igual, lo que impedía completar la instalación de Windows 10 en la micro SD.
 
 
 # Bibliografía
