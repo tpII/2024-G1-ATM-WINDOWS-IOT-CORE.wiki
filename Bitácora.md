@@ -428,6 +428,7 @@ Se presentaron diferentes errores al realizar la conexión con el dispositivo:
 Describiremos todos los pasos realizados de forma ordenada para que no se repitan los mismos problemas.
 
 Primero habilitamos la opción "Para programadores" de Windows. Para ello, accedemos a la barra de búsqueda y abrimos la sección de "Configuración". Luego, nos dirigimos a "Actualización y seguridad".
+
 Habilitamos las siguientes opciones:
 
 ![imagen29](https://github.com/user-attachments/assets/991ea8ca-0f0c-4267-afc7-0c94ea9a29af)
@@ -482,6 +483,7 @@ Enter-PSSession -ComputerName 192.168.0.138 -Credential Administrator
 
 Luego de “ComputerName” colocamos nuevamente la dirección de la raspberry. 
 Se nos abrirá una ventana donde colocaremos el nombre del administrador y la contraseña por defecto del dispositivo que hemos mencionado anteriormente.
+
 Si colocamos todo correctamente, veremos lo siguiente:
 
 ![imagen36](https://github.com/user-attachments/assets/7b7679a9-310a-41d2-bcee-cf8acd323a43)
@@ -523,8 +525,11 @@ Al descargarse ejecutamos como administrador el siguiente archivo:
 ![imagen41](https://github.com/user-attachments/assets/7c43a9f0-b656-4f90-8446-3d46f8f24e89)
 
 Ejecutamos el archivo como administrador y presionamos "enter" para iniciar la instalación, siguiendo el mismo procedimiento que con los archivos descargados desde UUP dump. El proceso puede tardar varias horas, dependiendo de la velocidad del ordenador (6 horas en nuestro caso).
+
 Es importante no mover el archivo de ubicación. Debe ejecutarse desde su carpeta predeterminada de "Descargas", ya que si se cambia de lugar, podrían ocurrir conflictos al intentar encontrar las rutas necesarias para la instalación, debido a que la configuración predeterminada está hecha para esa ubicación.
+
 Además, debemos desactivar temporalmente la protección del antivirus del ordenador, ya que, de lo contrario, la descarga podría interrumpirse y generar errores durante el proceso.
+
 Al finalizar la ejecución veremos lo siguiente:
 
 ![imagen42](https://github.com/user-attachments/assets/ed0f00dd-0b40-485f-8a91-00c9f32d2869)
@@ -536,6 +541,7 @@ Seleccionamos el disco que hace referencia a nuestra micro SD y buscamos el arch
 
 ### Resultado
 Al momento de seleccionar el archivo "install.wim" y proceder con la herramienta "WOA Deployer", la aplicación se cerraba automáticamente sin completar el proceso. Ejecutar el script que contiene las herramientas necesarias para Windows 10 de forma reiterada y diferentes ordenadores, pensando que los archivos no se habían generado correctamente, pero el mismo problema persistió: la herramienta se cerraba sin ofrecer ningún mensaje de error.
+
 Además, probamos con todas las versiones disponibles de "WOA Deployer" en el repositorio de GitHub, pero el comportamiento se mantuvo igual, lo que impedía completar la instalación de Windows 10 en la micro SD.
 
 ## Instalación Windows 10 IoT Core Versión 1809 compilación 17763
@@ -545,11 +551,13 @@ Luego de haber descartado la opción de instalar Windows 10 Iot Core versión 18
 
 Podemos iniciar la descarga automáticamente haciendo click en https://go.microsoft.com/fwlink/?LinkId=846058 [27]
 
-Seguimos exactamente los mismos pasos que hemos realizado para la instalación y preparación de la imagen FFU con el archivo de windows 10 iot core 1607 y 1703 explicado anteriormente.
+Seguimos exactamente los mismos pasos que hemos realizado para la instalación y preparación de la imagen FFU con el archivo de Windows 10 IoT Core 1607 y 1703 explicado anteriormente.
 
 ### Resultado
-La interfaz presenta más aplicaciones y funcionalidades que las versiones obtenidas anteriormente. El único problema es que no fue posible conectarse a la red de internet, ya sea por WiFi o por cable ethernet. Al principio pensamos que esto se debía a que los drivers no estaban incluídos dentro del paquete instalado.
+La interfaz presenta más aplicaciones y funcionalidades que las versiones obtenidas anteriormente. El único problema es que no fue posible conectarse a la red de internet, ya sea por WiFi o por cable ethernet. Al principio pensamos que esto se debía a que los drivers no estaban incluidos dentro del paquete instalado.
+
 Luego de realizar la búsqueda drivers y paquetes de actualización para la última versión obtenida, nos decidimos por realizar nuevamente el proceso de preparación de la imagen FFU. Al iniciar el sistema operativo nuevamente dentro de la Raspberry, marcamos la opción para habilitar el acceso a nuestra ubicación por parte de Microsoft, posterior a esto, automáticamente la red WiFi y el cable de ethernet fueron detectados por el dispositivo. De esta manera el problema de la conexión a internet presentado en esta versión fue solucionado.
+
 La instalación de la versión 1809 de Windows 10 IoT Core fue exitosa. Las aplicaciones y la terminal integradas funcionan correctamente. Además, esta versión resolvió el problema de acceso denegado con los comandos de la terminal que se había presentado en versiones anteriores, permitiendo ejecutar los comandos sin restricciones.  
 
 
