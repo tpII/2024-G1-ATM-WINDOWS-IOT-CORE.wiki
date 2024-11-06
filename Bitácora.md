@@ -538,6 +538,20 @@ Seleccionamos el disco que hace referencia a nuestra micro SD y buscamos el arch
 Al momento de seleccionar el archivo "install.wim" y proceder con la herramienta "WOA Deployer", la aplicación se cerraba automáticamente sin completar el proceso. Ejecutar el script que contiene las herramientas necesarias para Windows 10 de forma reiterada y diferentes ordenadores, pensando que los archivos no se habían generado correctamente, pero el mismo problema persistió: la herramienta se cerraba sin ofrecer ningún mensaje de error.
 Además, probamos con todas las versiones disponibles de "WOA Deployer" en el repositorio de GitHub, pero el comportamiento se mantuvo igual, lo que impedía completar la instalación de Windows 10 en la micro SD.
 
+## Instalación Windows 10 IoT Core Versión 1809 compilación 17763
+
+### Descripción
+Luego de haber descartado la opción de instalar Windows 10 Iot Core versión 1809, siendo esta la última lanzada por Microsoft, finalmente el equipo logró encontrar la imagen ffu preconstruida dentro del sitio web. https://rendered-obsolete.github.io/2018/09/02/win10-iot-core-raspi.html [26]
+
+Podemos iniciar la descarga automáticamente haciendo click en https://go.microsoft.com/fwlink/?LinkId=846058 [27]
+
+Seguimos exactamente los mismos pasos que hemos realizado para la instalación y preparación de la imagen FFU con el archivo de windows 10 iot core 1607 y 1703 explicado anteriormente.
+
+### Resultado
+La interfaz presenta más aplicaciones y funcionalidades que las versiones obtenidas anteriormente. El único problema es que no fue posible conectarse a la red de internet, ya sea por WiFi o por cable ethernet. Al principio pensamos que esto se debía a que los drivers no estaban incluídos dentro del paquete instalado.
+Luego de realizar la búsqueda drivers y paquetes de actualización para la última versión obtenida, nos decidimos por realizar nuevamente el proceso de preparación de la imagen FFU. Al iniciar el sistema operativo nuevamente dentro de la Raspberry, marcamos la opción para habilitar el acceso a nuestra ubicación por parte de Microsoft, posterior a esto, automáticamente la red WiFi y el cable de ethernet fueron detectados por el dispositivo. De esta manera el problema de la conexión a internet presentado en esta versión fue solucionado.
+La instalación de la versión 1809 de Windows 10 IoT Core fue exitosa. Las aplicaciones y la terminal integradas funcionan correctamente. Además, esta versión resolvió el problema de acceso denegado con los comandos de la terminal que se había presentado en versiones anteriores, permitiendo ejecutar los comandos sin restricciones.  
+
 
 # Bibliografía
 [1] Documentación del Panel de Windows 10 IoT Core: https://learn.microsoft.com/es-es/previous-versions/windows/iot-core/connect-your-device/iotdashboard
