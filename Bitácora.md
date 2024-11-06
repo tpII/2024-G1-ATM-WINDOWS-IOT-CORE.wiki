@@ -301,6 +301,7 @@ Del 21 al 27 de octubre
 
 ## Instalación de Windows 11 para arquitectura ARM
 
+### Descripción
 Considerando la posibilidad de probar un sistema operativo no específicamente diseñado para IoT, decidimos realizar una prueba de funcionamiento en la Raspberry Pi integrando Windows 11.
 
 Descargamos la herramienta para crear una imagen ISO para Raspberry. https://worproject.com/downloads[20]
@@ -384,6 +385,18 @@ Esto es lo que observamos cada vez que volvía a reiniciarse el sistema operativ
 
 ![imagen23](https://github.com/user-attachments/assets/81295118-672b-4d15-a47c-127c7a0e8f48)
 
+### Resultado
+Windows 11 no logró funcionar correctamente en la Raspberry Pi. Una posible causa es que el sistema operativo requiere al menos 4 GB de RAM, mientras que la Raspberry Pi utilizada solo tiene 1 GB de RAM. Además, se observó un símbolo de advertencia relacionado con la alimentación adicional, aunque según varios foros, esto no afecta al rendimiento del sistema. Debido a las limitaciones de hardware, se evaluará la opción de probar la versión "Home" de Windows 11, ya que la versión "Pro" incluye funciones adicionales.
+
+## Instalación de la última versión de Windows 10 para arquitectura ARM
+
+### Descripción
+Escribimos en la barra de búsqueda de UUP dump [21] “Windows 10 22h2” para que nos aparezcan las últimas versiones de Windows 10. Seleccionamos la última versión disponible para arquitectura ARM y repetimos todo el procedimiento descrito anteriormente para la preparación del sistema operativo Windows 11 ARM.
+
+![imagen24](https://github.com/user-attachments/assets/3c7a695b-9377-4125-9e0f-13c979ddd36e)
+
+### Resultado
+A pesar de seguir el mismo procedimiento que para la instalación de Windows 11, el sistema operativo nunca inició. Después de más de 6 horas de espera, no se logró completar el arranque del sistema. Podría decirse que la Raspberry Pi no es capaz de soportar adecuadamente esta versión de Windows 10 debido a limitaciones de hardware.
 
 
 
