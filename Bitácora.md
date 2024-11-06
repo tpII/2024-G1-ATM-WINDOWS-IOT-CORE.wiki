@@ -260,6 +260,7 @@ Del 14 al 20 de octubre
 ### Descripción
 Contamos con la versión de Windows 10 IoT Core 1607 y número de compilación 14393. A partir de las especificaciones del sistema operativo instalado, se detallaba que Visual Studio 2015 Update 3, contaba con el soporte necesario para dicha compilación.  
 Se procede a descargar este entorno de desarrollo a partir del sitio oficial de Microsoft. [17]
+
 Puede iniciar la descarga automáticamente clickeando en [18].
 
 Una vez finalizada la descarga, ejecutamos el instalador:
