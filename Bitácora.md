@@ -563,6 +563,17 @@ La instalación de la versión 1809 de Windows 10 IoT Core fue exitosa. Las apli
 # Semana 9
 Del 4 al 11 de noviembre
 
+## Instalación de Visual Studio 2017
+
+### Descripción
+Los ejemplos disponibles para Windows 10 IoT Core están diseñados para ser utilizados con Visual Studio 2017, que es la versión recomendada por el sistema operativo según sus especificaciones. Se encontró el enlace de descarga en la descripción del siguiente video de YouTube: https://www.youtube.com/watch?v=TTd7mDrEn5w [28]
+
+Seguimos los mismos pasos de instalación que se describen en la sección "Instalación de Visual Studio Community 2022".
+
+Es importante asegurarse de seleccionar las siguientes opciones antes de iniciar la instalación, ya que de lo contrario no podremos ver las referencias que se explicarán en la siguiente sección:
+
+![imagen1](https://github.com/user-attachments/assets/861936ad-258c-4d54-9d65-4f00e4a57c3b)
+
 
 
 # Bibliografía
