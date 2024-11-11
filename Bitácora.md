@@ -561,7 +561,7 @@ Luego de realizar la búsqueda drivers y paquetes de actualización para la últ
 La instalación de la versión 1809 de Windows 10 IoT Core fue exitosa. Las aplicaciones y la terminal integradas funcionan correctamente. Además, esta versión resolvió el problema de acceso denegado con los comandos de la terminal que se había presentado en versiones anteriores, permitiendo ejecutar los comandos sin restricciones.  
 
 # Semana 9
-Del 4 al 11 de noviembre
+Del 4 al 10 de noviembre
 
 ## Instalación de Visual Studio 2017
 
