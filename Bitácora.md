@@ -881,10 +881,160 @@ La instalación y configuración de WinSCP fue exitosa. Al conectar el programa 
 ## Instalación de Python para arquitectura ARM32
 
 ###Descripción
+Continuamos con la instalación de Python para arquitectura ARM32, siguiendo los pasos de la página oficial de Microsoft:
 
+https://learn.microsoft.com/es-es/previous-versions/windows/iot-core/developer-tools/python [31]
 
+Al momento de ejecutar el siguiente comando:
 
+pcbuild\build.bat -p ARM --no-tkinter
 
+Nos encontramos con el siguiente problema:
+
+![imagen18](https://github.com/user-attachments/assets/157dcf72-19f8-4c2b-8181-0901226a9c1b)
+
+Entonces nos dirigimos al repositorio en github de openSSL:
+
+https://github.com/openssl/openssl [32]
+
+Descargamos la última versión dentro de la sección “Releases” seleccionando la opción “openssl-3.4.0.tar.gz”.
+
+![imagen19](https://github.com/user-attachments/assets/481038b4-7c45-40a7-b8f1-93638a0c8167)
+
+Una vez descargado y extraído en una carpeta, seguimos los pasos para la compilación e instalación dentro del mismo repositorio de github:
+
+https://github.com/openssl/openssl/blob/master/NOTES-WINDOWS.md [33]
+
+Descargamos Perl a partir de su sitio oficial:
+
+https://strawberryperl.com/ [34]
+
+Seleccionamos el archivo “MSI” de la última versión estable y realizamos el proceso de instalación normalmente.
+
+![imagen20](https://github.com/user-attachments/assets/bf981fef-4f42-4ad4-b634-a7d8780b3d61)
+
+Verificamos que efectivamente las herramientas de Perl están instaladas para ser usadas desde la terminal con el siguiente comando:
+
+perl -v
+
+En nuestro caso se presentó el problema de que no se reconocía el comando. Esto se solucionó yendo a la siguiente ruta instalada por defecto en nuestro sistema:
+
+C:\Strawberry\perl\bin
+
+Posteriormente agregamos al PATH esa dirección dentro de las variables de entorno de nuestro sistema. En caso de que ya esté colocada esta dirección (como fue en nuestro caso), simplemente la modificamos y pegamos la misma dirección otra vez, o la eliminamos y agregamos nuevamente. Realizar estos pasos solucionó el error de que no se reconociera el comando mencionado anteriormente dentro de la terminal.
+
+Al consultar la versión de Pearl, deberíamos ver lo siguiente:
+
+![imagen21](https://github.com/user-attachments/assets/04ed6acf-cef0-4444-8412-f30ede0cf438)
+
+Ahora descargaremos NASM a partir de sus sitio oficial:
+
+https://www.nasm.us/ [35]
+
+Elegimos la última versión, la carpeta que corresponda a nuestro sistema operativo, en nuestro caso Win64 y dentro de esa carpeta elegimos el archivo con extensión “.exe” que contiene el paquete de instalación guiado. Si descargamos el “.zip” deberemos realizar las configuraciones manualmente.
+
+Ejecutamos el instalador y dejamos todas las opciones marcadas por defecto durante este proceso.
+
+Nuevamente verificamos si la herramienta fue instalada correctamente con el siguiente comando en la terminal:
+
+nasm -v
+
+Deberíamos ver lo siguiente:
+
+![imagen22](https://github.com/user-attachments/assets/8b854a7a-667b-4efd-b26d-b018f076c9f3)
+
+Ejecutamos como administrador el “Símbolo del sistema para desarrolladores de VS 2017” que contiene por defecto el entorno de compilación para 32 bits que es lo que necesitamos.
+
+![imagen23](https://github.com/user-attachments/assets/37151550-8df0-43ff-94e2-5f95080ec28f)
+
+En la terminal que se abrirá nos dirigimos a la carpeta en la que hemos colocado la carpeta de openSSL. En nuestro caso: C:\openssl-3.4.0\openssl-3.4.0.
+
+Dentro de esa carpeta ejecutamos el comando:
+
+perl Configure VC-WIN32
+
+Deberemos ver lo siguiente:
+
+![imagen24](https://github.com/user-attachments/assets/d08a831d-52bb-40bc-a653-dd6201acf312)
+
+Ahora ejecutamos el comando: nmake.
+
+Este proceso puede tardar varios minutos (30 minutos en nuestro caso). Esto compilará el código fuente de OpenSSL, generando los archivos binarios y bibliotecas necesarios para su funcionamiento.
+
+Ejecutamos el comando: nmake test.
+
+En este caso, el proceso tomó una hora. Esto nos permitirá saber si todas las pruebas de openSSL se ejecutaron correctamente y que no hubo errores. Si este es el caso, veremos lo siguiente:
+
+![imagen25](https://github.com/user-attachments/assets/41e40b8c-fd4a-4ca0-a1a0-8d6d2e56693a)
+
+Por último ejecutamos el comando: nmake install.
+
+Esto realizará la instalación final en el sistema después de compilarlo y probarlo. Este proceso tomó 20 minutos.
+
+Si todo a finalizado, verificamos que openSSL ha sido instalado correctamente con el siguiente comando que nos dirá la versión que se encuentra en nuestro ordenador: openssl -v.
+
+![imagen26](https://github.com/user-attachments/assets/9d36d461-8c7c-4859-ad7c-578055f4c5e2)
+
+Después de concluir con los pasos anteriores el error persistía, se probó agregar las siguientes variables de entorno:
+
+Nombre de la variable: LIB
+
+Valor de la variable: C:\Program Files (x86)\OpenSSL\lib;%LIB%
+
+![imagen27](https://github.com/user-attachments/assets/01d4ca19-f2c7-41fa-ad3a-4e12cc5acd9c)
+
+Nombre de la variable: INCLUDE
+
+Valor de la variable: C:\Program Files (x86)\OpenSSL\include;%INCLUDE%
+
+![imagen28](https://github.com/user-attachments/assets/f32f54a2-a5fc-4a33-8419-bd4b523bd2a3)
+
+Pero esto tampoco logró resolver el problema.
+
+Se siguen los pasos encontrados a partir del siguiente repositorio de Github:
+
+https://github.com/MicrosoftDocs/windows-iotcore-docs/blob/main/windows-iotcore/developer-tools/python.md [36]
+
+Al intentar ejecutar los siguientes comandos tal como se muestra en la guía:
+
+```
+$python_zip = "https://globalcdn.nuget.org/packages/python.3.7.4.nupkg"
+
+if($env:PROCESSOR_ARCHITECTURE -ieq "x86") {
+
+    $python_zip = "https://www.nuget.org/api/v2/package/pythonx86/3.7.4"
+
+}
+
+Invoke-WebRequest $python_zip -OutFile c:\data\python.zip
+
+Expand-Archive C:\data\python.zip -DestinationPath c:\python_temp
+
+move C:\python_temp\tools c:\python
+
+rd C:\python_temp -Recurse -Force
+
+del C:\data\python.zip
+```
+
+Se presentaban los siguientes errores:
+
+![imagen29](https://github.com/user-attachments/assets/0ed00815-a877-4347-bc27-ae96ff84bb0c)
+
+Esto se debía a que la carpeta “data”. Entonces ejecutamos previamente el siguiente comando para crear la carpeta desde power shell:
+
+New-Item -ItemType Directory -Path C:\data
+
+Luego volvemos a ejecutar el comando presentado en la guía y si todo se ejecuta correctamente, empezará el proceso de instalación y al finalizar veremos lo siguiente:
+
+![imagen30](https://github.com/user-attachments/assets/a448c3db-c981-4b82-8b55-ff2eb064fbcb)
+
+Debemos recordar ejecutar power shell como administrador, de lo contrario al agregar python a las rutas del sistema con los siguientes comandos, veremos el error de acceso denegado al momento de asignarlas:
+
+```
+cmd /c 'setx PATH "%PATH%";c:\python;c:\python\scripts /M'
+
+$env:Path += ";c:\python;c:\python\scripts"
 
 
 # Bibliografía
