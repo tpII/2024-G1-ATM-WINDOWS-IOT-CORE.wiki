@@ -1035,6 +1035,142 @@ Debemos recordar ejecutar power shell como administrador, de lo contrario al agr
 cmd /c 'setx PATH "%PATH%";c:\python;c:\python\scripts /M'
 
 $env:Path += ";c:\python;c:\python\scripts"
+```
+
+Si se asignan correctamente veremos:
+
+![imagen31](https://github.com/user-attachments/assets/0dfbb713-c4a3-48f6-9b91-cf3108b05283)
+
+Al verificar la versión de pip descubrimos que no había sido instalada dentro del sistema, por lo que fue necesario instalarla manualmente a partir del siguiente enlace:
+
+https://bootstrap.pypa.io/pip/3.7/get-pip.py [37]
+
+Elegimos esta versión, ya que era la que era compatible al momento de ejecutar el script como se nos solicitaba desde el power shell. Dentro de esa página debemos “guardar como” o “ctrl + s”, y guardar el archivo donde se desea.
+
+Navegamos desde el power shell hacia la ubicación del archivo “get-pip.py” que hemos descargado y ejecutamos el siguiente comando con la ruta completa:
+
+C:\python\python.exe get-pip.py
+
+Empezará la descarga y al finalizar veremos lo siguiente:
+
+![imagen32](https://github.com/user-attachments/assets/86284b50-d016-473b-9ff7-ec5c09eb4415)
+
+A partir del siguiente comando verificamos si pip se ha instalado correctamente con su versión correspondiente:
+
+C:\python\python.exe -m pip --version
+
+![imagen33](https://github.com/user-attachments/assets/99881865-3145-4fe2-81aa-bcdf90874ea2)
+
+Por alguna razón los comandos de Python solo se ejecutan colocando la ruta completa. Se ha verificado el PATH dentro de las variables de entorno y todo está correctamente asignado. También se probó eliminar y asignar nuevamente las rutas, pero el error persistía. Cerrar y abrir nuevamente el power shell tampoco dió resultado. Luego se evaluará reiniciar la pc para verificar que todos los cambios se vean reflejados.
+
+Lo que debemos colocar antes de ejecutar los comandos de python es colocar:
+
+C:\python\python.exe
+
+Por ejemplo para ver si tenemos la última versión de pip, debemos hacer:
+
+```
+ C:\python\python.exe -m pip install --upgrade pip
+```
+
+![imagen34](https://github.com/user-attachments/assets/7a59da25-bf29-4fb4-ae6f-5126f1e26ddd)
+
+A pesar de haber realizado esto, el problema continúa.
+
+Se prueba con corregir la advertencia del “vcruntime*.dll” descargando el siguiente paquete a nuestras herramientas de visual studio 2017:
+
+[INSERTAR FOTO DEL PAQUETE DE VISUAL STUDIO]
+
+Volvemos a intentar los pasos a seguir desde el sitio oficial de Microsoft para instalar Python pero esta vez para arquitectura ARM64
+
+Durante el paso 1 de la sección “Uso de Python en Windows IoT Core ARM64” se presentó el siguiente error al ejecutar el archivo “.bat”:
+
+![imagen35](https://github.com/user-attachments/assets/0d35e85b-c5f1-46a5-89c2-7ac36cee139f)
+
+Este error se solucionó instalando la versión de python 3.13.0 para 32 bits desde su sitio oficial:
+
+https://www.python.org/downloads/release/python-3130/ [38]
+
+
+El error del PATH sobre los comandos de Python, los cuales solo podían ejecutarse colando la ruta completa, se solucionó desactivando el “Alias de ejecución de aplicaciones”, donde el PATH referenciaba Python de “Microsoft Store” lo cual afectaba a la correcta identificación de las rutas configuradas. Esta opción podemos encontrara dentro de “ Configuración > Aplicaciones y características > Alias de ejecución de aplicaciones. Una vez aquí, desactivamos las siguientes opciones:
+
+![imagen36](https://github.com/user-attachments/assets/07f307a2-86a8-4bf6-ac3b-4be3c574b62d)
+
+Al realizar el paso 2 se nos presenta este error:
+
+```
+Starting cygwin install, version 2.932
+
+mbox : Cygwin is not supported on 32-bit Windows
+
+AddAccessAllowedAceEx(, owner) failed: 1337
+
+AddAccessAllowedAceEx(, group) failed: 1337
+
+mbox fatal: Cannot open log file C:\cpython\setup.log for writing
+
+unattended_mode is set at mbox: returning default value
+
+ERROR LIBFFI_SOURCE environment variable not set
+
+Before running prepare_libffi.bat
+
+  LIBFFI_SOURCE environment variable must be set to the location of
+
+    of python-source-deps clone of libffi branch
+
+  VCVARSALL must be set to location of vcvarsall.bat
+
+  cygwin must be installed (see below)
+
+  SH environment variable must be set to the location of sh.exe
+
+Tested with cygwin-x86 from https://www.cygwin.com/install.html
+
+Select http://mirrors.kernel.org as the download site
+
+Include the following cygwin packages in cygwin configuration:
+
+    make, autoconf, automake, libtool, dejagnu
+
+NOTE: dejagnu is only required for running tests.
+
+      set LIBFFI_TEST=1 to run tests (optional)
+
+Based on https://github.com/libffi/libffi/blob/master/.appveyor.yml
+
+Available flags:
+
+  -x64    enable x64 build
+
+  -x86    enable x86 build
+
+  -arm32  enable arm32 build
+
+  -arm64  enable arm64 build
+
+  -?      this help
+
+  --install-cygwin  install cygwin to c:\cygwin
+```
+
+Se intenta solucionar instalando cygwin desde su sitio oficial:
+
+https://cygwin.com/ [39]
+
+Durante el proceso de instalación elegimos “https://mirrors.kernel.org” como sitio de descarga. Además debemos buscar el paquete “autoconf” entre las opciones que se nos presentan, que será necesario para ejecutar comandos posteriores:
+
+![imagen37](https://github.com/user-attachments/assets/b196471e-b374-4faa-8522-6a8151e2720d)
+
+Al finalizar la instalación, volvimos a intentar la ejecución del comando que causaba conflictos, sin embargo, el error persistía. Esto se debe a que se necesitan estrictamente los paquetes de la versión x86 de cygwin, pero se encuentra fuera de soporte y no es posible instalarla a partir del sitio oficial.
+
+![imagen38](https://github.com/user-attachments/assets/01f6e936-cdff-41ae-a413-c6b64321675b)
+
+Se intenta instalar la versión x86 a partir de la guía del siguiente sitio web:
+
+https://whackahack.com/foro/threads/instalar-cygwin-y-devkitarm-en-windows-de-32-bits-x86-o-64-bits-x64-instalador-offline-1-link-mediafire-100-real-no-fake.66984/ [40]
+
+Al momento de seleccionar los paquetes, no debemos olvidarnos de seleccionar el paquete “autoconf” como lo hemos hecho para la versión x64.
 
 
 # Bibliografía
