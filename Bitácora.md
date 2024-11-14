@@ -574,6 +574,310 @@ Es importante asegurarse de seleccionar las siguientes opciones antes de iniciar
 
 ![imagen1](https://github.com/user-attachments/assets/861936ad-258c-4d54-9d65-4f00e4a57c3b)
 
+## Aplicación básica dentro de Windows 10 IoT Core versión 1809
+
+### Descripción
+
+Para comenzar abrimos Visual Studio 2017 y creamos un nuevo proyecto.
+
+Seleccionamos “Aplicación vacía (Windows universal)”.
+
+![imagen1](https://github.com/user-attachments/assets/c0a11a51-3a50-424f-9511-1f0b352f0f1f)
+
+Elegimos las siguiente opciones que corresponden a la versión 1809:
+
+![imagen2](https://github.com/user-attachments/assets/3d72043c-73f0-49d1-ab5a-a9a66fb2bbba)
+
+Luego de dar aceptar, esperamos a que se cree nuestro proyecto (puede demorar varios minutos dependiendo nuestro ordenador). Debemos recodar mantener activado el modo “para desarrolladores” que se ha explicado en la sección “Pruebas de Windows 10 IoT Core versión 1607”.
+
+Para realizar el primer ejemplo básico, utilizaremos el repositorio de github:
+https://github.com/microsoft/Windows-iotcore-samples [29]
+
+En él encontraremos diferentes ejemplos implementados por la comunidad de Microsoft. En este caso, empezaremos por visualizar una interfaz que diga “Hola mundo” en nuestro dispositivo.
+
+Nos dirigimos a referencias, hacemos click derecho y elegimos la opción de “Agregar referencia”.
+
+![imagen3](https://github.com/user-attachments/assets/342aa46f-11d2-4515-af13-09535d7ed588)
+
+En la sección “Universal Windows”, seleccionamos “extensiones” y marcamos la opción “Windows 10 IoT Extensions for the UWP” de la versión 10.0.17134.0.
+
+De esta manera configuramos las librerías que el dispositivo con IoT Core necesita para funcionar.
+
+![imagen4](https://github.com/user-attachments/assets/69ae0122-b5b1-4a63-b2b2-8179c2723944)
+
+Luego de aceptar y agregar la referencia, abrimos el archivo “MainPage.xaml”.
+
+![imagen5](https://github.com/user-attachments/assets/ec9551bc-eb2e-42e9-b6bf-80b126fb3b84)
+
+Copiamos lo siguiente en el código de edición:
+
+<Page
+
+    x:Class="App1.MainPage"
+
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+
+    xmlns:local="using:App1"
+
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+
+    mc:Ignorable="d">
+
+
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+
+            <TextBox x:Name="HelloMessage" Text="Hello, World!" Margin="10" IsReadOnly="True"/>
+
+            <Button x:Name="ClickMe" Content="Click Me!"  Margin="10" HorizontalAlignment="Center" Click="ClickMe_Click"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</Page>
+
+![imagen6](https://github.com/user-attachments/assets/44d3e57f-feaf-4d36-864e-af38e83ad8fe)
+
+
+Ahora vamos al archivo “MainPage.xaml.cs”.
+
+Agregamos el siguiente método dentro:
+
+        private void ClickMe_Click(object sender, RoutedEventArgs e)
+
+        {
+
+            this.HelloMessage.Text = "Hello, Windows 10 IoT Core!";
+
+        }
+
+![imagen7](https://github.com/user-attachments/assets/8ada0898-e4cd-4527-993d-903425ec89d6)
+
+Hacemos ctrl + S en cada archivo para guardar el código que hemos creado. Luego compilamos para asegurarnos que todo está correctamente implementado.
+
+A continuación presentamos los posibles errores que pueden aparecer cuando el programa no reconoce la función implementada para el botón y sus posibles soluciones:
+
+- Error "Método ClickMe_Click no encontrado": Esto ocurre si hay un error de sintaxis o si Visual Studio no reconoce el método. Para resolverlo, debemos asegurarnos de que el nombre ClickMe_Click en el archivo .xaml sea idéntico al nombre del método en MainPage.xaml.cs.
+
+- Recompilar el Proyecto: Limpiamos y recompilamos el proyecto desde el menú en Build > Clean Solution seguido de Build > Rebuild Solution.
+
+- Eliminar el Click en el XAML y Añadir el Método Manualmente: Eliminamos la propiedad Click="ClickMe_Click" en el XAML. Luego, hacemos doble clic en el botón desde el diseñador de Visual Studio; esto genera automáticamente el método ClickMe_Click en MainPage.xaml.cs.
+
+Una vez compilado seleccionamos “ARM” como plataforma de solución.
+
+![imagen8](https://github.com/user-attachments/assets/29cfc0fb-6942-4f3d-9346-850694f150cc)
+
+En “properties” podemos elegir el nombre que tendrá nuestra app dentro del dispositivo luego de ser instalada.
+
+![imagen9](https://github.com/user-attachments/assets/25e5b364-78c8-4128-b715-bfa9cc1c4013)
+
+Seleccionamos la opción de “Equipo Remoto” dentro de “Device”.
+
+![imagen10](https://github.com/user-attachments/assets/56466f47-e523-467e-ab1c-9dab5baa4f18)
+
+Colocamos la dirección IP de nuestra Raspberry y dejamos el modo de autenticación Universal.
+
+![imagen11](https://github.com/user-attachments/assets/9ba48fc2-067c-4490-bf13-10924186329b)
+
+Si realizamos estos pasos correctamente y el programa ha compilado sin problemas, sólo nos queda ejecutar y esperar que se realice el proceso de instalación de la aplicación dentro de nuestro dispositivo.
+
+Luego de un tiempo de espera deberíamos Visualizar lo siguiente en el monitor que hemos conectado a la Raspberry:
+
+![imagen12](https://github.com/user-attachments/assets/267dbafc-3714-4aae-9aeb-39f016396d56)
+
+En la sección “Apps” de Windows IoT Core podremos ver todas las aplicaciones que hayamos ejecutado en nuestro dispositivo, además de poder ejecutarlas desde el mismo, ya que cada una de ellas queda almacenada. Todas las aplicaciones se identifican con el nombre que le hemos asignado previamente antes de ejecutarla desde Visual Studio.
+
+![imagen13](https://github.com/user-attachments/assets/bc509c7b-e3cf-4d14-975e-12039b5e0cc6)
+
+### Resultado
+La aplicación se compiló, instaló y ejecutó correctamente en la Raspberry Pi. El mensaje "Hello, World!" se mostró en la interfaz y, al hacer clic en el botón, el texto cambió como se esperaba. Posteriormente la aplicación quedó instalada dentro de la sección "Apps" de Windows IoT Core.
+ 
+## Preparación de herramientas necesarias para el desarrollo de la interfaz web de usuario dentro de la Raspberry
+
+## Activación del protocolo SPI 
+
+### Descripción
+
+Primero intentamos conectarnos a Windows Device Portal colocando la IP de nuestra Raspberry, de la misma manera en la que se ha explicado en la sección “Pruebas de Windows 10 IoT Core versión 1607”.
+
+Debido a que no es posible realizar la activación del protocolo SPI a través de esta plataforma, debemos utilizar las librerías que ofrece Microsoft para este propósito. 
+
+Se crea un proyecto de prueba para comprobar que se ha activado el protocolo SPI.
+
+Probamos el siguiente código dentro del archivo “MainPage.xaml.cs”:
+
+using System;
+
+using Windows.Devices.Spi;
+
+using Windows.Devices.Enumeration;
+
+using Windows.UI.Xaml.Controls;
+
+
+namespace ActivarSPI
+
+{
+
+    public sealed partial class MainPage : Page
+
+    {
+
+        private SpiDevice spiDevice;
+
+
+        public MainPage()
+
+        {
+
+            this.InitializeComponent();
+
+            InitSPI();
+
+        }
+
+        private async void InitSPI()
+
+        {
+
+            try
+
+            {
+
+                // Configuración de SPI
+
+                var settings = new SpiConnectionSettings(0); // Canal 0 para SPI Chip Select
+
+                settings.ClockFrequency = 500000; // Frecuencia de 500 kHz
+
+                settings.Mode = SpiMode.Mode0;
+
+
+                // Selector de dispositivo para SPI0
+
+                string spiSelector = SpiDevice.GetDeviceSelector("SPI0");
+
+                var devicesInfo = await DeviceInformation.FindAllAsync(spiSelector);
+
+
+                // Inicializar dispositivo SPI
+
+                spiDevice = await SpiDevice.FromIdAsync(devicesInfo[0].Id, settings);
+
+
+                if (spiDevice != null)
+
+                {
+
+                    // Mostrar el mensaje en la pantalla
+
+                    MessageTextBlock.Text = "SPI inicializado correctamente";
+
+                }
+
+                else
+
+                {
+
+                    MessageTextBlock.Text = "No se pudo inicializar SPI";
+
+                }
+
+            }
+
+            catch (Exception ex)
+
+            {
+
+                MessageTextBlock.Text = "Error al inicializar SPI: " + ex.Message;
+
+            }
+
+        }
+
+    }
+
+}
+
+Creamos una interfaz para visualizarlo en la Raspberry escribiendo el siguiente código dentro de “MainPage.xaml”:
+
+<Page
+
+    x:Class="ActivarSPI.MainPage"
+
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+
+    xmlns:local="using:ActivarSPI"
+
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+
+    mc:Ignorable="d">
+
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+
+            <!-- TextBlock para mostrar el mensaje -->
+
+            <TextBlock x:Name="MessageTextBlock" Text="Inicializando..." FontSize="24" Margin="20" TextAlignment="Center"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</Page>
+
+Si todo funciona correctamente visualizaremos por el monitor conectado al dispositivo si efectivamente se ha inicializado el protocolo SPI, como ocurrió en nuestro caso.
+
+![imagen14](https://github.com/user-attachments/assets/79d58c7f-a0fc-42ee-a513-f2e5b07206df)
+
+### Resultado
+Al ejecutar el proyecto en la Raspberry Pi, el protocolo SPI se inicializó correctamente. El mensaje "SPI inicializado correctamente" se mostró en la interfaz, lo que confirmó que la configuración y la activación del protocolo SPI fueron exitosas.
+
+## Instalación de WinSCP para la transferencia de archivos mediante SSH
+
+### Descripción
+Ahora debemos habilitar SSH para la transferencia segura de archivos con nuestro dispositivo.
+
+Se probó realizarlo mediante power shell, pero se presentaba el siguiente error:
+
+![imagen15](https://github.com/user-attachments/assets/0c8cc495-01de-4dfd-80cc-9251edda3a01)
+
+Entonces optamos por descargar WinSCP que cuenta con una interfaz gráfica para poder cumplir con este propósito utilizando SSH.
+
+se descarga haciendo click a partir del siguiente enlace:
+https://winscp.net/download/WinSCP-6.1.2-Setup.exe [30]
+
+Luego de la instalación abrimos WinSCP. Colocamos la IP, el nombre y usuario de nuestra Raspberry conectada a la red. Dejamos seleccionado el protocolo SFTP y finalmente conectamos.
+
+![imagen16](https://github.com/user-attachments/assets/f4e1f5e8-0ef2-40f2-a725-5e6a92ebf1f3)
+
+Si la conexión se ha realizado correctamente, a la izquierda se verá el panel que hace referencia a nuestra pc y a la derecha el panel que hace referencia a la Raspberry.
+
+![imagen17](https://github.com/user-attachments/assets/2cda2e51-a104-44cd-b25c-0a0e12f8f75f)
+
+Cuando queramos pasar un archivo de nuestra pc a la Raspberry solo debemos buscarlo dentro de las carpetas que aparecen en el panel izquierdo y arrastrarlo a la ubicación deseada dentro del panel derecho.
+
+### Resultado
+La instalación y configuración de WinSCP fue exitosa. Al conectar el programa a la Raspberry Pi mediante SSH, se estableció la conexión correctamente. Los archivos pudieron transferirse sin problemas entre la PC y el dispositivo.
+
+## Instalación de Python para arquitectura ARM32
+
+###Descripción
+
+
+
+
 
 
 # Bibliografía
