@@ -611,7 +611,7 @@ Luego de aceptar y agregar la referencia, abrimos el archivo “MainPage.xaml”
 
 Copiamos lo siguiente en el código de edición:
 
-
+```
 <Page
 
     x:Class="App1.MainPage"
@@ -642,6 +642,7 @@ Copiamos lo siguiente en el código de edición:
 
 </Page>
 
+```
 
 ![imagen6](https://github.com/user-attachments/assets/44d3e57f-feaf-4d36-864e-af38e83ad8fe)
 
@@ -650,6 +651,7 @@ Ahora vamos al archivo “MainPage.xaml.cs”.
 
 Agregamos el siguiente método dentro:
 
+```
         private void ClickMe_Click(object sender, RoutedEventArgs e)
 
         {
@@ -657,6 +659,7 @@ Agregamos el siguiente método dentro:
             this.HelloMessage.Text = "Hello, Windows 10 IoT Core!";
 
         }
+```
 
 ![imagen7](https://github.com/user-attachments/assets/8ada0898-e4cd-4527-993d-903425ec89d6)
 
@@ -713,7 +716,7 @@ Se crea un proyecto de prueba para comprobar que se ha activado el protocolo SPI
 
 Probamos el siguiente código dentro del archivo “MainPage.xaml.cs”:
 
-
+```
 using System;
 
 using Windows.Devices.Spi;
@@ -805,11 +808,11 @@ namespace ActivarSPI
     }
 
 }
-
+```
 
 Creamos una interfaz para visualizarlo en la Raspberry escribiendo el siguiente código dentro de “MainPage.xaml”:
 
-
+```
 <Page
 
     x:Class="ActivarSPI.MainPage"
@@ -839,7 +842,7 @@ Creamos una interfaz para visualizarlo en la Raspberry escribiendo el siguiente 
     </Grid>
 
 </Page>
-
+```
 
 Si todo funciona correctamente visualizaremos por el monitor conectado al dispositivo si efectivamente se ha inicializado el protocolo SPI, como ocurrió en nuestro caso.
 
