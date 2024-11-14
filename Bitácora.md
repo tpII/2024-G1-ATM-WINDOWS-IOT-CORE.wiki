@@ -611,6 +611,7 @@ Luego de aceptar y agregar la referencia, abrimos el archivo “MainPage.xaml”
 
 Copiamos lo siguiente en el código de edición:
 
+
 <Page
 
     x:Class="App1.MainPage"
@@ -627,7 +628,6 @@ Copiamos lo siguiente en el código de edición:
 
     mc:Ignorable="d">
 
-
     <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
 
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -641,6 +641,7 @@ Copiamos lo siguiente en el código de edición:
     </Grid>
 
 </Page>
+
 
 ![imagen6](https://github.com/user-attachments/assets/44d3e57f-feaf-4d36-864e-af38e83ad8fe)
 
@@ -712,6 +713,7 @@ Se crea un proyecto de prueba para comprobar que se ha activado el protocolo SPI
 
 Probamos el siguiente código dentro del archivo “MainPage.xaml.cs”:
 
+
 using System;
 
 using Windows.Devices.Spi;
@@ -719,7 +721,6 @@ using Windows.Devices.Spi;
 using Windows.Devices.Enumeration;
 
 using Windows.UI.Xaml.Controls;
-
 
 namespace ActivarSPI
 
@@ -805,7 +806,9 @@ namespace ActivarSPI
 
 }
 
+
 Creamos una interfaz para visualizarlo en la Raspberry escribiendo el siguiente código dentro de “MainPage.xaml”:
+
 
 <Page
 
@@ -836,6 +839,7 @@ Creamos una interfaz para visualizarlo en la Raspberry escribiendo el siguiente 
     </Grid>
 
 </Page>
+
 
 Si todo funciona correctamente visualizaremos por el monitor conectado al dispositivo si efectivamente se ha inicializado el protocolo SPI, como ocurrió en nuestro caso.
 
