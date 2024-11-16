@@ -880,7 +880,8 @@ La instalación y configuración de WinSCP fue exitosa. Al conectar el programa 
 
 ## - Instalación de Python para arquitectura ARM32
 
-###Descripción
+### Descripción
+
 Continuamos con la instalación de Python para arquitectura ARM32, siguiendo los pasos de la página oficial de Microsoft:
 
 https://learn.microsoft.com/es-es/previous-versions/windows/iot-core/developer-tools/python [31]
