@@ -1172,6 +1172,17 @@ https://whackahack.com/foro/threads/instalar-cygwin-y-devkitarm-en-windows-de-32
 
 Al momento de seleccionar los paquetes, no debemos olvidarnos de seleccionar el paquete “autoconf” como lo hemos hecho para la versión x64.
 
+### Resultado
+No se logró completar la instalación de Python en Windows 10 IoT Core debido a errores relacionados con las bibliotecas de OpenSSL, específicamente con la inclusión de archivos como openssl/opensslv.h. Además, se presentaron problemas con las bibliotecas de Cygwin, lo que impidió avanzar en el proceso de compilación. Se buscarán alternativas para reintentar la instalación más adelante.
+
+# Semana 10
+Del 11 al 17 de noviembre
+
+## Prueba del módulo lector RFID RC522
+
+### Descripción
+
+
 
 # Bibliografía
 [1] Documentación del Panel de Windows 10 IoT Core: 
