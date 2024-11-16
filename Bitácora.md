@@ -95,7 +95,7 @@ Del 7 al 13 de octubre
 
 Utilizando los paquetes de IoT Core para la versión 1703, seguimos la guía de manufacturación para Windows IoT Core detallada para la versión 1803 [8], pues no hallamos la documentación correspondiente a la 1703 o anteriores.
 
-### -Instalación de herramientas necesarias
+### - Instalación de herramientas necesarias
 Para comenzar, instalamos las herramientas necesarias indicadas por la guía [9], específicamente los paquetes de Windows IoT Core, [Windows Assessment and Deployment Kit (Windows ADK)](https://www.google.com/url?q=https://go.microsoft.com/fwlink/?linkid%3D2026036&sa=D&source=editors&ust=1728881930425857&usg=AOvVaw2_wVWpFkmgDZME2DdKlngt), los complementos de ADK de IoT Core (IoT Core ADK Add-Ons) y el BSP para la Raspberry 3.
 
 Procedimos a descargar los paquetes de Windows 10 Iot Core para la versión 1703 [10]
@@ -141,7 +141,7 @@ Debemos destacar que no necesitaremos el panel de control de Windows 10 IoT Core
 
 Una vez realizados todos los pasos anteriores pasamos a la siguiente fase.
 
-### -Crear una imagen básica
+### - Crear una imagen básica
 Seguimos los pasos detallados en el laboratorio 1 de la misma guía [14].
 Nos dirigimos a la carpeta en la que descargamos y extrajimos los complementos del ADK, en nuestro caso ubicados en: 
 D:\DescargasChrome\iot-adk-addonkit-3.2.
@@ -704,7 +704,7 @@ La aplicación se compiló, instaló y ejecutó correctamente en la Raspberry Pi
  
 ## Preparación de herramientas necesarias para el desarrollo de la interfaz web de usuario dentro de la Raspberry
 
-## -Activación del protocolo SPI 
+## - Activación del protocolo SPI 
 
 ### Descripción
 
@@ -851,7 +851,7 @@ Si todo funciona correctamente visualizaremos por el monitor conectado al dispos
 ### Resultado
 Al ejecutar el proyecto en la Raspberry Pi, el protocolo SPI se inicializó correctamente. El mensaje "SPI inicializado correctamente" se mostró en la interfaz, lo que confirmó que la configuración y la activación del protocolo SPI fueron exitosas.
 
-## -Instalación de WinSCP para la transferencia de archivos mediante SSH
+## - Instalación de WinSCP para la transferencia de archivos mediante SSH
 
 ### Descripción
 Ahora debemos habilitar SSH para la transferencia segura de archivos con nuestro dispositivo.
@@ -878,7 +878,7 @@ Cuando queramos pasar un archivo de nuestra pc a la Raspberry solo debemos busca
 ### Resultado
 La instalación y configuración de WinSCP fue exitosa. Al conectar el programa a la Raspberry Pi mediante SSH, se estableció la conexión correctamente. Los archivos pudieron transferirse sin problemas entre la PC y el dispositivo.
 
-## -Instalación de Python para arquitectura ARM32
+## - Instalación de Python para arquitectura ARM32
 
 ###Descripción
 Continuamos con la instalación de Python para arquitectura ARM32, siguiendo los pasos de la página oficial de Microsoft:
