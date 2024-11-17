@@ -1080,7 +1080,7 @@ A pesar de haber realizado esto, el problema continúa.
 
 Se prueba con corregir la advertencia del “vcruntime*.dll” descargando el siguiente paquete a nuestras herramientas de visual studio 2017:
 
-[INSERTAR FOTO DEL PAQUETE DE VISUAL STUDIO]
+![image](https://github.com/user-attachments/assets/f68ca722-9412-44ec-b917-e9de8e34302d)
 
 Volvemos a intentar los pasos a seguir desde el sitio oficial de Microsoft para instalar Python pero esta vez para arquitectura ARM64
 
