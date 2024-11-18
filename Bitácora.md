@@ -890,21 +890,15 @@ Nos encontramos con el siguiente problema:
 
 ![imagen18](https://github.com/user-attachments/assets/157dcf72-19f8-4c2b-8181-0901226a9c1b)
 
-Entonces nos dirigimos al repositorio en github de openSSL:
-
-https://github.com/openssl/openssl [32]
+Entonces nos dirigimos al repositorio en github de openSSL. [32]
 
 Descargamos la última versión dentro de la sección “Releases” seleccionando la opción “openssl-3.4.0.tar.gz”.
 
 ![imagen19](https://github.com/user-attachments/assets/481038b4-7c45-40a7-b8f1-93638a0c8167)
 
-Una vez descargado y extraído en una carpeta, seguimos los pasos para la compilación e instalación dentro del mismo repositorio de github:
+Una vez descargado y extraído en una carpeta, seguimos los pasos para la compilación e instalación dentro del mismo repositorio de github. [33]
 
-https://github.com/openssl/openssl/blob/master/NOTES-WINDOWS.md [33]
-
-Descargamos Perl a partir de su sitio oficial:
-
-https://strawberryperl.com/ [34]
+Descargamos Perl a partir de su sitio oficial. [34]
 
 Seleccionamos el archivo “MSI” de la última versión estable y realizamos el proceso de instalación normalmente.
 
@@ -924,9 +918,7 @@ Al consultar la versión de Pearl, deberíamos ver lo siguiente:
 
 ![imagen21](https://github.com/user-attachments/assets/04ed6acf-cef0-4444-8412-f30ede0cf438)
 
-Ahora descargaremos NASM a partir de sus sitio oficial:
-
-https://www.nasm.us/ [35]
+Ahora descargaremos NASM a partir de su sitio oficial. [35]
 
 Elegimos la última versión, la carpeta que corresponda a nuestro sistema operativo, en nuestro caso Win64 y dentro de esa carpeta elegimos el archivo con extensión “.exe” que contiene el paquete de instalación guiado. Si descargamos el “.zip” deberemos realizar las configuraciones manualmente.
 
@@ -988,9 +980,7 @@ Valor de la variable: C:\Program Files (x86)\OpenSSL\include;%INCLUDE%
 
 Pero esto tampoco logró resolver el problema.
 
-Se siguen los pasos encontrados a partir del siguiente repositorio de Github:
-
-https://github.com/MicrosoftDocs/windows-iotcore-docs/blob/main/windows-iotcore/developer-tools/python.md [36]
+Se siguen los pasos encontrados a partir del siguiente repositorio de Github [36].
 
 Al intentar ejecutar los siguientes comandos tal como se muestra en la guía:
 
@@ -1038,9 +1028,7 @@ Si se asignan correctamente veremos:
 
 ![imagen31](https://github.com/user-attachments/assets/0dfbb713-c4a3-48f6-9b91-cf3108b05283)
 
-Al verificar la versión de pip descubrimos que no había sido instalada dentro del sistema, por lo que fue necesario instalarla manualmente a partir del siguiente enlace:
-
-https://bootstrap.pypa.io/pip/3.7/get-pip.py [37]
+Al verificar la versión de pip descubrimos que no había sido instalada dentro del sistema, por lo que fue necesario instalarla manualmente a partir del siguiente enlace [37].
 
 Elegimos esta versión, ya que era la que era compatible al momento de ejecutar el script como se nos solicitaba desde el power shell. Dentro de esa página debemos “guardar como” o “ctrl + s”, y guardar el archivo donde se desea.
 
@@ -1084,10 +1072,7 @@ Durante el paso 1 de la sección “Uso de Python en Windows IoT Core ARM64” s
 
 ![imagen35](https://github.com/user-attachments/assets/0d35e85b-c5f1-46a5-89c2-7ac36cee139f)
 
-Este error se solucionó instalando la versión de python 3.13.0 para 32 bits desde su sitio oficial:
-
-https://www.python.org/downloads/release/python-3130/ [38]
-
+Este error se solucionó instalando la versión de python 3.13.0 para 32 bits desde su sitio oficial. [38]
 
 El error del PATH sobre los comandos de Python, los cuales solo podían ejecutarse colando la ruta completa, se solucionó desactivando el “Alias de ejecución de aplicaciones”, donde el PATH referenciaba Python de “Microsoft Store” lo cual afectaba a la correcta identificación de las rutas configuradas. Esta opción podemos encontrara dentro de “ Configuración > Aplicaciones y características > Alias de ejecución de aplicaciones. Una vez aquí, desactivamos las siguientes opciones:
 
@@ -1151,9 +1136,7 @@ Available flags:
   --install-cygwin  install cygwin to c:\cygwin
 ```
 
-Se intenta solucionar instalando cygwin desde su sitio oficial:
-
-https://cygwin.com/ [39]
+Se intenta solucionar instalando cygwin desde su sitio oficial. [39]
 
 Durante el proceso de instalación elegimos “https://mirrors.kernel.org” como sitio de descarga. Además debemos buscar el paquete “autoconf” entre las opciones que se nos presentan, que será necesario para ejecutar comandos posteriores:
 
@@ -1163,9 +1146,7 @@ Al finalizar la instalación, volvimos a intentar la ejecución del comando que 
 
 ![imagen38](https://github.com/user-attachments/assets/01f6e936-cdff-41ae-a413-c6b64321675b)
 
-Se intenta instalar la versión x86 a partir de la guía del siguiente sitio web:
-
-https://whackahack.com/foro/threads/instalar-cygwin-y-devkitarm-en-windows-de-32-bits-x86-o-64-bits-x64-instalador-offline-1-link-mediafire-100-real-no-fake.66984/ [40]
+Se intenta instalar la versión x86 a partir de la guía del siguiente sitio web [40].
 
 Al momento de seleccionar los paquetes, no debemos olvidarnos de seleccionar el paquete “autoconf” como lo hemos hecho para la versión x64.
 
@@ -1178,9 +1159,7 @@ Del 11 al 17 de noviembre
 ## Prueba del módulo lector RFID RC522
 
 ### Descripción
-Se parte de la implementación realizada a partir del siguiente repositorio:
-
-https://github.com/microsoft/Windows-iotcore-samples/tree/develop/Samples/RFIDForIoT/CS [41]
+Se parte de la implementación realizada a partir del siguiente repositorio [41].
 
 El ejemplo anterior está contenido dentro del repositorio que contiene implementaciones de Microsoft [29] que hemos utilizado anteriormente para el ejemplo de “Hola mundo” dentro de la Raspberry Pi. Clonamos este repositorio en la ubicación deseada.
 
@@ -1284,3 +1263,25 @@ https://github.com/microsoft/Windows-iotcore-samples
 [31] Guía oficial de Microsoft para la instalación de Python para arquitectura ARM:
 https://learn.microsoft.com/es-es/previous-versions/windows/iot-core/developer-tools/python
 
+[32] Repositorio de OpenSSL:  https://github.com/openssl/openssl
+
+[33] Compilación e instalación de OpenSSL para Windows: https://github.com/openssl/openssl/blob/master/NOTES-WINDOWS.md
+
+[34] Sitio oficial de Strawberryperl: https://strawberryperl.com/
+
+[35] Sitio oficial de NASM: https://www.nasm.us/
+
+[36] Repositorio para la instalación de Python en Windows IoT Core: 
+https://github.com/MicrosoftDocs/windows-iotcore-docs/blob/main/windows-iotcore/developer-tools/python.md
+
+[37] Script para la instalación de PIP: https://bootstrap.pypa.io/pip/3.7/get-pip.py
+
+[38] Sitio oficial de Python: https://www.python.org/downloads/release/python-3130/
+
+[39] Sitio oficial de CYGWIN: https://cygwin.com/
+
+[40] Guía de instalación de CYGWIN x86: 
+https://whackahack.com/foro/threads/instalar-cygwin-y-devkitarm-en-windows-de-32-bits-x86-o-64-bits-x64-instalador-offline-1-link-mediafire-100-real-no-fake.66984/
+
+[41] Repositorio con la librería del módulo RFID RC522: 
+https://github.com/microsoft/Windows-iotcore-samples/tree/develop/Samples/RFIDForIoT/CS
