@@ -1182,7 +1182,34 @@ Del 11 al 17 de noviembre
 ## Prueba del módulo lector RFID RC522
 
 ### Descripción
+Se parte de la implementación realizada a partir del siguiente repositorio:
 
+https://github.com/microsoft/Windows-iotcore-samples/tree/develop/Samples/RFIDForIoT/CS
+
+El ejemplo anterior está contenido dentro del repositorio que contiene implementaciones de Microsoft [41] que hemos utilizado anteriormente para el ejemplo de “Hola mundo” dentro de la Raspberry Pi. Clonamos este repositorio en la ubicación deseada.
+
+Nos movemos a la siguiente ubicación dentro de la carpeta que ha sido clonada:
+
+Windows-iotcore-samples\Samples\RFIDForIoT\CS
+
+Abrimos el proyecto “RFIDForIoT.sln” en nuestro visual studio 2017.
+
+Dentro de la carpeta RFIDForIoT (Universal Windows) agregamos la referencia que hemos explicado anteriormente en la sección “Aplicación básica dentro de Windows 10 IoT Core versión 1809”.
+
+Luego nos dirigimos a la sección de Properties dentro de la misma carpeta y cambiamos las versiones de compilación, seleccionando Windows 10, version 1809 (10.0; compilación 17763) para ambas opciones (mínima y destino).
+
+![imagen2](https://github.com/user-attachments/assets/f76574e0-e0cf-47fe-9dd9-037b597b1f77)
+
+Realizamos las configuraciones para poder ejecutar la aplicación dentro de nuestra Raspberry de la misma manera que hemos realizado anteriormente.
+
+Debemos asegurarnos de conectar los pines del lector a la Raspberry antes de iniciar la ejecución del programa. Si conectamos el lector luego de ejecutar la aplicación, el protocolo SPI no se inicializará correctamente, por lo que no podrá llevarse a cabo la lectura de tarjetas al momento de aproximarlas al lector. 
+
+Realizamos modificaciones a la interfaz que estaba incluida en el ejemplo para visualizar el ID de la tarjeta leída. Si todo se ejecuta correctamente veremos:
+
+![Screenshot_2024-11-17_20-34-30](https://github.com/user-attachments/assets/71dbc105-1553-4538-a060-894afe9e1850)
+
+### Resultado
+Aunque se presentaron algunos warnings relacionados con las versiones del SDK de Windows, firmas y licencias durante la compilación, estos no afectaron el funcionamiento del sistema. Los resultados demuestran que el lector RFID RC522 es completamente funcional dentro del entorno configurado.
 
 
 # Bibliografía
