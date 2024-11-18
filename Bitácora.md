@@ -566,7 +566,7 @@ Del 4 al 10 de noviembre
 ## Instalación de Visual Studio 2017
 
 ### Descripción
-Los ejemplos disponibles para Windows 10 IoT Core están diseñados para ser utilizados con Visual Studio 2017, que es la versión recomendada por el sistema operativo según sus especificaciones. Se encontró el enlace de descarga en la descripción del siguiente video de YouTube: https://www.youtube.com/watch?v=TTd7mDrEn5w [28]
+Los ejemplos disponibles para Windows 10 IoT Core están diseñados para ser utilizados con Visual Studio 2017, que es la versión recomendada por el sistema operativo según sus especificaciones. Se encontró el enlace de descarga en la descripción del video de YouTube [28].
 
 Seguimos los mismos pasos de instalación que se describen en la sección "Instalación de Visual Studio Community 2022".
 
@@ -590,8 +590,7 @@ Elegimos las siguiente opciones que corresponden a la versión 1809:
 
 Luego de dar aceptar, esperamos a que se cree nuestro proyecto (puede demorar varios minutos dependiendo nuestro ordenador). Debemos recodar mantener activado el modo “para desarrolladores” que se ha explicado en la sección “Pruebas de Windows 10 IoT Core versión 1607”.
 
-Para realizar el primer ejemplo básico, utilizaremos el repositorio de github:
-https://github.com/microsoft/Windows-iotcore-samples [29]
+Para realizar el primer ejemplo básico, utilizaremos el repositorio de github [29].
 
 En él encontraremos diferentes ejemplos implementados por la comunidad de Microsoft. En este caso, empezaremos por visualizar una interfaz que diga “Hola mundo” en nuestro dispositivo.
 
@@ -862,8 +861,7 @@ Se probó realizarlo mediante power shell, pero se presentaba el siguiente error
 
 Entonces optamos por descargar WinSCP que cuenta con una interfaz gráfica para poder cumplir con este propósito utilizando SSH.
 
-se descarga haciendo click a partir del siguiente enlace:
-https://winscp.net/download/WinSCP-6.1.2-Setup.exe [30]
+se descarga haciendo click a partir del enlace [30].
 
 Luego de la instalación abrimos WinSCP. Colocamos la IP, el nombre y usuario de nuestra Raspberry conectada a la red. Dejamos seleccionado el protocolo SFTP y finalmente conectamos.
 
@@ -882,9 +880,7 @@ La instalación y configuración de WinSCP fue exitosa. Al conectar el programa 
 
 ### Descripción
 
-Continuamos con la instalación de Python para arquitectura ARM32, siguiendo los pasos de la página oficial de Microsoft:
-
-https://learn.microsoft.com/es-es/previous-versions/windows/iot-core/developer-tools/python [31]
+Continuamos con la instalación de Python para arquitectura ARM32, siguiendo los pasos de la página oficial de Microsoft. [31]
 
 Al momento de ejecutar el siguiente comando:
 
@@ -1184,9 +1180,9 @@ Del 11 al 17 de noviembre
 ### Descripción
 Se parte de la implementación realizada a partir del siguiente repositorio:
 
-https://github.com/microsoft/Windows-iotcore-samples/tree/develop/Samples/RFIDForIoT/CS
+https://github.com/microsoft/Windows-iotcore-samples/tree/develop/Samples/RFIDForIoT/CS [41]
 
-El ejemplo anterior está contenido dentro del repositorio que contiene implementaciones de Microsoft [41] que hemos utilizado anteriormente para el ejemplo de “Hola mundo” dentro de la Raspberry Pi. Clonamos este repositorio en la ubicación deseada.
+El ejemplo anterior está contenido dentro del repositorio que contiene implementaciones de Microsoft [29] que hemos utilizado anteriormente para el ejemplo de “Hola mundo” dentro de la Raspberry Pi. Clonamos este repositorio en la ubicación deseada.
 
 Nos movemos a la siguiente ubicación dentro de la carpeta que ha sido clonada:
 
@@ -1276,3 +1272,15 @@ https://www.microsoft.com/en-ca/download/details.aspx?id=55029
 
 [27] Descarga de la imagen ISO con el instalador de la imagen FFU de IoT Core versión 1809: 
 https://go.microsoft.com/fwlink/?LinkId=846058 
+
+[28] Video explicativo para la instalación de Visual Studio 2017:
+https://www.youtube.com/watch?v=TTd7mDrEn5w
+
+[29] Repositorio de Microsoft con ejemplos de Windows 10 IoT Core:
+https://github.com/microsoft/Windows-iotcore-samples
+
+[30] Descarga directa de WinSCP: https://winscp.net/download/WinSCP-6.1.2-Setup.exe
+
+[31] Guía oficial de Microsoft para la instalación de Python para arquitectura ARM:
+https://learn.microsoft.com/es-es/previous-versions/windows/iot-core/developer-tools/python
+
